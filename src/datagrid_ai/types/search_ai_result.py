@@ -7,7 +7,7 @@ from .._models import BaseModel
 from .ai_source import AISource
 from .search_tree_result import SearchTreeResult
 
-__all__ = ["SearchAIResult", "Credits"]
+__all__ = ["SearchAIResult", "Credits", "Refusal"]
 
 
 class Credits(BaseModel):
@@ -18,6 +18,20 @@ class Credits(BaseModel):
 
     consumed: float
     """The number of credits consumed by the operation."""
+
+
+class Refusal(BaseModel):
+    """Present when the model declined to answer.
+
+    `answer` is then an empty string. Search results are still returned.
+    """
+
+    reason: Literal["aggregate_question"]
+    """
+    `aggregate_question`: the question needs every matching record (a count, a
+    total, or a complete list), but AI search only reads the top results. Ask it in
+    a Datagrid or Procore AI chat instead.
+    """
 
 
 class SearchAIResult(BaseModel):
@@ -51,4 +65,10 @@ class SearchAIResult(BaseModel):
     """Sources cited in the answer, ordered by citation index.
 
     Each source links back to the original data in your teamspace.
+    """
+
+    refusal: Optional[Refusal] = None
+    """Present when the model declined to answer.
+
+    `answer` is then an empty string. Search results are still returned.
     """

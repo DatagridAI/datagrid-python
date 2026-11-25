@@ -23,6 +23,14 @@ class VoiceStartSessionParams(TypedDict, total=False):
     the session. Ignored for direct-agent sessions.
     """
 
+    audio_transport: Optional[Literal["binary"]]
+    """
+    Set to `binary` to exchange audio as raw PCM binary WebSocket frames instead of
+    base64 inside JSON `audio` messages. Binary audio is in use only when `started`
+    carries `audio_transport: binary`; do not send binary frames before then.
+    Omitted or unrecognized values keep JSON audio.
+    """
+
     config: Optional[Config]
     """
     Override the agent config for this voice session. Only prompt overrides are

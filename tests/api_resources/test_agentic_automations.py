@@ -9,13 +9,71 @@ import pytest
 
 from datagrid_ai import Datagrid, AsyncDatagrid
 from tests.utils import assert_matches_type
-from datagrid_ai.types import AgenticAutomation
+from datagrid_ai.types import (
+    AgenticAutomation,
+    AppEventAgenticAutomation,
+)
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
 
 class TestAgenticAutomations:
     parametrize = pytest.mark.parametrize("client", [False, True], indirect=True, ids=["loose", "strict"])
+
+    @parametrize
+    def test_method_create_event(self, client: Datagrid) -> None:
+        agentic_automation = client.agentic_automations.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_method_create_event_with_all_params(self, client: Datagrid) -> None:
+        agentic_automation = client.agentic_automations.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+            description="description",
+            enabled=True,
+            output_channel_id="output_channel_id",
+            output_channel_type="output_channel_type",
+            run_conditions="run_conditions",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_event(self, client: Datagrid) -> None:
+        response = client.agentic_automations.with_raw_response.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = response.parse()
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_event(self, client: Datagrid) -> None:
+        with client.agentic_automations.with_streaming_response.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = response.parse()
+            assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     def test_method_create_scheduled(self, client: Datagrid) -> None:
@@ -71,6 +129,61 @@ class TestAsyncAgenticAutomations:
     parametrize = pytest.mark.parametrize(
         "async_client", [False, True, {"http_client": "aiohttp"}], indirect=True, ids=["loose", "strict", "aiohttp"]
     )
+
+    @parametrize
+    async def test_method_create_event(self, async_client: AsyncDatagrid) -> None:
+        agentic_automation = await async_client.agentic_automations.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_method_create_event_with_all_params(self, async_client: AsyncDatagrid) -> None:
+        agentic_automation = await async_client.agentic_automations.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+            description="description",
+            enabled=True,
+            output_channel_id="output_channel_id",
+            output_channel_type="output_channel_type",
+            run_conditions="run_conditions",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_event(self, async_client: AsyncDatagrid) -> None:
+        response = await async_client.agentic_automations.with_raw_response.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = await response.parse()
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_event(self, async_client: AsyncDatagrid) -> None:
+        async with async_client.agentic_automations.with_streaming_response.create_event(
+            agent_id="agent_id",
+            application_id="connector.procore",
+            name="name",
+            trigger_event="RFIs:create",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = await response.parse()
+            assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     async def test_method_create_scheduled(self, async_client: AsyncDatagrid) -> None:

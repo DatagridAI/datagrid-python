@@ -20,5 +20,11 @@ class IdentityProcore(BaseModel):
     Omitted when the teamspace is not project-scoped.
     """
 
+    project_name: Optional[str] = None
+    """
+    The name of the Procore project the current teamspace is bound to, as stored in
+    Datagrid. Omitted when `project_id` is omitted or no name is stored.
+    """
+
     zone: Optional[str] = None
     """The Procore zone the company lives in. Omitted when unknown."""

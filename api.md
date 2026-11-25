@@ -250,11 +250,12 @@ Methods:
 Types:
 
 ```python
-from datagrid_ai.types import AgenticAutomation
+from datagrid_ai.types import AgenticAutomation, AppEventAgenticAutomation
 ```
 
 Methods:
 
+- <code title="post /agentic-automations/event">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_event</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_event_params.py">params</a>) -> <a href="./src/datagrid_ai/types/app_event_agentic_automation.py">AppEventAgenticAutomation</a></code>
 - <code title="post /agentic-automations/scheduled">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_scheduled</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_scheduled_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation.py">AgenticAutomation</a></code>
 
 # Agents

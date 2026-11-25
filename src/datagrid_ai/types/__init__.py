@@ -107,6 +107,7 @@ from .channel_add_reaction_params import ChannelAddReactionParams as ChannelAddR
 from .channel_list_members_params import ChannelListMembersParams as ChannelListMembersParams
 from .channel_list_threads_params import ChannelListThreadsParams as ChannelListThreadsParams
 from .search_result_resource_type import SearchResultResourceType as SearchResultResourceType
+from .app_event_agentic_automation import AppEventAgenticAutomation as AppEventAgenticAutomation
 from .batch_prediction_list_params import BatchPredictionListParams as BatchPredictionListParams
 from .batch_prediction_result_line import BatchPredictionResultLine as BatchPredictionResultLine
 from .channel_add_members_response import ChannelAddMembersResponse as ChannelAddMembersResponse
@@ -123,6 +124,9 @@ from .connection_provider_update_params import ConnectionProviderUpdateParams as
 from .channel_list_thread_messages_params import ChannelListThreadMessagesParams as ChannelListThreadMessagesParams
 from .channel_create_thread_message_params import ChannelCreateThreadMessageParams as ChannelCreateThreadMessageParams
 from .webhook_list_active_for_event_params import WebhookListActiveForEventParams as WebhookListActiveForEventParams
+from .agentic_automation_create_event_params import (
+    AgenticAutomationCreateEventParams as AgenticAutomationCreateEventParams,
+)
 from .webhook_list_active_for_event_response import (
     WebhookListActiveForEventResponse as WebhookListActiveForEventResponse,
 )
