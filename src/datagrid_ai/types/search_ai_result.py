@@ -67,6 +67,9 @@ class SearchAIResult(BaseModel):
     Each source links back to the original data in your teamspace.
     """
 
+    teamspace_id: str
+    """The ID of the teamspace the search ran in."""
+
     refusal: Optional[Refusal] = None
     """Present when the model declined to answer.
 

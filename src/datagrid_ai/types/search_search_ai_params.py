@@ -26,6 +26,14 @@ class SearchSearchAIParams(TypedDict, total=False):
     limit: Optional[int]
     """Maximum number of search results to consider when generating the answer."""
 
+    max_sources: Optional[int]
+    """Maximum number of sources cited in `answer` and returned in `sources`, 1-20.
+
+    The answer is written from the top `limit` results, so no more than `limit`
+    sources can be cited. Honored when paginated search is enabled for the teamspace
+    (Gen Search phase 3).
+    """
+
     offset: Optional[int]
     """
     Number of results to skip before the returned page, for paginating search

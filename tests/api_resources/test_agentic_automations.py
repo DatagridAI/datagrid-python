@@ -11,8 +11,10 @@ from datagrid_ai import Datagrid, AsyncDatagrid
 from tests.utils import assert_matches_type
 from datagrid_ai.types import (
     AgenticAutomation,
+    AgenticAutomationRun,
     AppEventAgenticAutomation,
 )
+from datagrid_ai.pagination import SyncCursorIDPage, AsyncCursorIDPage
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -124,6 +126,84 @@ class TestAgenticAutomations:
 
         assert cast(Any, response.is_closed) is True
 
+    @parametrize
+    def test_method_list_runs(self, client: Datagrid) -> None:
+        agentic_automation = client.agentic_automations.list_runs()
+        assert_matches_type(SyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+    @parametrize
+    def test_method_list_runs_with_all_params(self, client: Datagrid) -> None:
+        agentic_automation = client.agentic_automations.list_runs(
+            after="after",
+            agent_id="agent_id",
+            before="before",
+            invocation=["automatic"],
+            limit=1,
+            resource_id="resource_id",
+            resource_type="resource_type",
+            status="queued",
+            type="scheduled",
+        )
+        assert_matches_type(SyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+    @parametrize
+    def test_raw_response_list_runs(self, client: Datagrid) -> None:
+        response = client.agentic_automations.with_raw_response.list_runs()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = response.parse()
+        assert_matches_type(SyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+    @parametrize
+    def test_streaming_response_list_runs(self, client: Datagrid) -> None:
+        with client.agentic_automations.with_streaming_response.list_runs() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = response.parse()
+            assert_matches_type(SyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_retrieve_run(self, client: Datagrid) -> None:
+        agentic_automation = client.agentic_automations.retrieve_run(
+            "id",
+        )
+        assert_matches_type(AgenticAutomationRun, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_raw_response_retrieve_run(self, client: Datagrid) -> None:
+        response = client.agentic_automations.with_raw_response.retrieve_run(
+            "id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = response.parse()
+        assert_matches_type(AgenticAutomationRun, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_streaming_response_retrieve_run(self, client: Datagrid) -> None:
+        with client.agentic_automations.with_streaming_response.retrieve_run(
+            "id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = response.parse()
+            assert_matches_type(AgenticAutomationRun, agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_retrieve_run(self, client: Datagrid) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.agentic_automations.with_raw_response.retrieve_run(
+                "",
+            )
+
 
 class TestAsyncAgenticAutomations:
     parametrize = pytest.mark.parametrize(
@@ -233,3 +313,81 @@ class TestAsyncAgenticAutomations:
             assert_matches_type(AgenticAutomation, agentic_automation, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_list_runs(self, async_client: AsyncDatagrid) -> None:
+        agentic_automation = await async_client.agentic_automations.list_runs()
+        assert_matches_type(AsyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_method_list_runs_with_all_params(self, async_client: AsyncDatagrid) -> None:
+        agentic_automation = await async_client.agentic_automations.list_runs(
+            after="after",
+            agent_id="agent_id",
+            before="before",
+            invocation=["automatic"],
+            limit=1,
+            resource_id="resource_id",
+            resource_type="resource_type",
+            status="queued",
+            type="scheduled",
+        )
+        assert_matches_type(AsyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_raw_response_list_runs(self, async_client: AsyncDatagrid) -> None:
+        response = await async_client.agentic_automations.with_raw_response.list_runs()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = await response.parse()
+        assert_matches_type(AsyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_list_runs(self, async_client: AsyncDatagrid) -> None:
+        async with async_client.agentic_automations.with_streaming_response.list_runs() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = await response.parse()
+            assert_matches_type(AsyncCursorIDPage[AgenticAutomationRun], agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_retrieve_run(self, async_client: AsyncDatagrid) -> None:
+        agentic_automation = await async_client.agentic_automations.retrieve_run(
+            "id",
+        )
+        assert_matches_type(AgenticAutomationRun, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_raw_response_retrieve_run(self, async_client: AsyncDatagrid) -> None:
+        response = await async_client.agentic_automations.with_raw_response.retrieve_run(
+            "id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = await response.parse()
+        assert_matches_type(AgenticAutomationRun, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_retrieve_run(self, async_client: AsyncDatagrid) -> None:
+        async with async_client.agentic_automations.with_streaming_response.retrieve_run(
+            "id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = await response.parse()
+            assert_matches_type(AgenticAutomationRun, agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_retrieve_run(self, async_client: AsyncDatagrid) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.agentic_automations.with_raw_response.retrieve_run(
+                "",
+            )

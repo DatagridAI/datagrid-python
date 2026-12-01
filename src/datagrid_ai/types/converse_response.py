@@ -13,6 +13,7 @@ __all__ = [
     "ConverseResponseReasoning",
     "ConverseResponseSkill",
     "ConverseResponseToolCall",
+    "ConverseResponseToolError",
 ]
 
 
@@ -126,8 +127,50 @@ class ConverseResponseToolCall(BaseModel):
     """The output of the tool call."""
 
 
+class ConverseResponseToolError(BaseModel):
+    """A tool call on this turn that Procore answered with an HTTP error."""
+
+    delegation_id: Optional[str] = None
+    """The `id` of the delegation whose specialist made the call.
+
+    Matches `delegations[].id` when that delegation finished on this turn; one still
+    waiting for approval is not in `delegations`. Null for a call the turn's own
+    agent made.
+    """
+
+    message: Optional[str] = None
+    """
+    Procore's own error message, when its response body carried one, at most 200
+    characters. Null otherwise.
+    """
+
+    procore_code: Optional[str] = None
+    """The `code` from Procore's error body. Null when the body did not carry one."""
+
+    procore_reason: Optional[str] = None
+    """The `reason` from Procore's error body. Null when the body did not carry one."""
+
+    status: int
+    """
+    The HTTP status Procore actually returned, such as 403 when it refused the call.
+    """
+
+    tool: str
+    """The name of the tool that failed.
+
+    For an MCP tool, the tool's name on its server.
+    """
+
+
 class ConverseResponse(Message):
     """The `conversation.message` object represents a message in a conversation."""
+
+    teamspace_id: str
+    """The ID of the teamspace this turn ran in.
+
+    It is the conversation's teamspace, so on a turn that continues a conversation
+    it can differ from the teamspace the request was scoped to.
+    """
 
     chat_mode: Optional[Literal["full_agent", "light_agent", "llm_router"]] = None
     """
@@ -168,3 +211,16 @@ class ConverseResponse(Message):
 
     tool_calls: Optional[List[ConverseResponseToolCall]] = None
     """Array of tool calls that were executed during this response."""
+
+    tool_errors: Optional[List[ConverseResponseToolError]] = None
+    """
+    Lists the tool calls on this turn that Procore answered with an HTTP error, such
+    as a 403: first the turn's own, then those made by specialists it delegated to.
+    Failures where Procore returned no error response (for example the agent's own
+    checks, timeouts, cancellations or internal errors) and calls to other MCP
+    servers are not listed, nor are calls made inside code-mode programs
+    (`run_code`). Specialists' errors are listed only on turns that report
+    `delegations`, and include those of a specialist that stopped to wait for
+    approval. Errors the agent recovered from are still listed, so a turn can list
+    errors and still answer. Null when no such call failed.
+    """

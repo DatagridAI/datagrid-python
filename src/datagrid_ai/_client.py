@@ -83,7 +83,6 @@ if TYPE_CHECKING:
     from .resources.files import FilesResource, AsyncFilesResource
     from .resources.pages import PagesResource, AsyncPagesResource
     from .resources.tools import ToolsResource, AsyncToolsResource
-    from .resources.models import ModelsResource, AsyncModelsResource
     from .resources.search import SearchResource, AsyncSearchResource
     from .resources.skills import SkillsResource, AsyncSkillsResource
     from .resources.procore import ProcoreResource, AsyncProcoreResource
@@ -97,6 +96,7 @@ if TYPE_CHECKING:
     from .resources.voice.voice import VoiceResource, AsyncVoiceResource
     from .resources.agents.agents import AgentsResource, AsyncAgentsResource
     from .resources.memory.memory import MemoryResource, AsyncMemoryResource
+    from .resources.models.models import ModelsResource, AsyncModelsResource
     from .resources.batch_predictions import BatchPredictionsResource, AsyncBatchPredictionsResource
     from .resources.agentic_automations import AgenticAutomationsResource, AsyncAgenticAutomationsResource
     from .resources.knowledge.knowledge import KnowledgeResource, AsyncKnowledgeResource

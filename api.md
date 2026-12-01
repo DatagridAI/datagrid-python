@@ -250,13 +250,15 @@ Methods:
 Types:
 
 ```python
-from datagrid_ai.types import AgenticAutomation, AppEventAgenticAutomation
+from datagrid_ai.types import AgenticAutomation, AgenticAutomationRun, AppEventAgenticAutomation
 ```
 
 Methods:
 
 - <code title="post /agentic-automations/event">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_event</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_event_params.py">params</a>) -> <a href="./src/datagrid_ai/types/app_event_agentic_automation.py">AppEventAgenticAutomation</a></code>
 - <code title="post /agentic-automations/scheduled">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_scheduled</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_scheduled_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation.py">AgenticAutomation</a></code>
+- <code title="get /agentic-automations/runs">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">list_runs</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_list_runs_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation_run.py">SyncCursorIDPage[AgenticAutomationRun]</a></code>
+- <code title="get /agentic-automations/runs/{id}">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">retrieve_run</a>(id) -> <a href="./src/datagrid_ai/types/agentic_automation_run.py">AgenticAutomationRun</a></code>
 
 # Agents
 
@@ -416,7 +418,19 @@ from datagrid_ai.types import Model, ModelListResponse
 
 Methods:
 
-- <code title="get /models">client.models.<a href="./src/datagrid_ai/resources/models.py">list</a>() -> <a href="./src/datagrid_ai/types/model_list_response.py">ModelListResponse</a></code>
+- <code title="get /models">client.models.<a href="./src/datagrid_ai/resources/models/models.py">list</a>() -> <a href="./src/datagrid_ai/types/model_list_response.py">ModelListResponse</a></code>
+
+## Policy
+
+Types:
+
+```python
+from datagrid_ai.types.models import LlmPolicy
+```
+
+Methods:
+
+- <code title="get /models/policy">client.models.policy.<a href="./src/datagrid_ai/resources/models/policy.py">retrieve</a>() -> <a href="./src/datagrid_ai/types/models/llm_policy.py">LlmPolicy</a></code>
 
 # Memory
 

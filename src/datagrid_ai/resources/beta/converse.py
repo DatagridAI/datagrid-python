@@ -84,8 +84,7 @@ class ConverseResource(SyncAPIResource):
         Inline skills are made **available** to the agent, not force-applied. Supplying
         a skill does not guarantee the agent follows its procedure. Request-scoped
         skills require a skills-capable agent model set via `config.agent_model`: Magpie
-        2.5, Magpie 2.5 Reporting, or Magpie 3.0. Any other model (including Magpie 2.5
-        Flash) returns a `400`.
+        2.5 or Magpie 3.0. Any other model (including Magpie 2.5 Flash) returns a `400`.
 
         The request body is the stable Converse body plus the optional top-level
         `skills` array; all other behavior matches `POST /converse`.
@@ -280,8 +279,7 @@ class AsyncConverseResource(AsyncAPIResource):
         Inline skills are made **available** to the agent, not force-applied. Supplying
         a skill does not guarantee the agent follows its procedure. Request-scoped
         skills require a skills-capable agent model set via `config.agent_model`: Magpie
-        2.5, Magpie 2.5 Reporting, or Magpie 3.0. Any other model (including Magpie 2.5
-        Flash) returns a `400`.
+        2.5 or Magpie 3.0. Any other model (including Magpie 2.5 Flash) returns a `400`.
 
         The request body is the stable Converse body plus the optional top-level
         `skills` array; all other behavior matches `POST /converse`.

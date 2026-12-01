@@ -5,12 +5,16 @@ from datetime import datetime
 from typing_extensions import Literal
 
 from ..._models import BaseModel
+from ..identity_procore import IdentityProcore
 
 __all__ = ["Teamspace"]
 
 
 class Teamspace(BaseModel):
     id: str
+
+    account_id: str
+    """The ID of the account the teamspace belongs to."""
 
     cloud_provider: Literal["aws", "gcp"]
     """Cloud provider for this teamspace.
@@ -33,3 +37,10 @@ class Teamspace(BaseModel):
 
     name: Optional[str] = None
     """The name of the teamspace"""
+
+    procore: Optional[IdentityProcore] = None
+    """The Procore company and project the teamspace is bound to.
+
+    Returned only when retrieving a single teamspace, and omitted when the
+    teamspace's account is not linked to a Procore company.
+    """
