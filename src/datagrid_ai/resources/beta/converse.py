@@ -111,9 +111,8 @@ class ConverseResource(SyncAPIResource):
               (`full_agent`). When set to `auto`, the request also runs as **Execute**
               (`full_agent`); Auto is currently accepted for compatibility but does not
               predict Ask, Extended, or Execute per message. When set to a concrete mode, that
-              concrete mode is used directly. The default `agent_model` for Execute is
-              `magpie-2.5` unless `config.agent_model` explicitly sets another supported
-              model.
+              concrete mode is used directly. When `config.agent_model` is omitted, Execute
+              runs the agent's own agent model, or `magpie-3.0` when the agent has none.
 
           config: Override the agent config for this converse call. This is applied as a partial
               override.
@@ -306,9 +305,8 @@ class AsyncConverseResource(AsyncAPIResource):
               (`full_agent`). When set to `auto`, the request also runs as **Execute**
               (`full_agent`); Auto is currently accepted for compatibility but does not
               predict Ask, Extended, or Execute per message. When set to a concrete mode, that
-              concrete mode is used directly. The default `agent_model` for Execute is
-              `magpie-2.5` unless `config.agent_model` explicitly sets another supported
-              model.
+              concrete mode is used directly. When `config.agent_model` is omitted, Execute
+              runs the agent's own agent model, or `magpie-3.0` when the agent has none.
 
           config: Override the agent config for this converse call. This is applied as a partial
               override.

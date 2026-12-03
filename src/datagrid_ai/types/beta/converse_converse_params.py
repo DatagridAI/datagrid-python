@@ -72,9 +72,9 @@ class ConverseConverseParams(TypedDict, total=False):
     default to **Execute** (`full_agent`). When set to `auto`, the request also runs
     as **Execute** (`full_agent`); Auto is currently accepted for compatibility but
     does not predict Ask, Extended, or Execute per message. When set to a concrete
-    mode, that concrete mode is used directly. The default `agent_model` for Execute
-    is `magpie-2.5` unless `config.agent_model` explicitly sets another supported
-    model.
+    mode, that concrete mode is used directly. When `config.agent_model` is omitted,
+    Execute runs the agent's own agent model, or `magpie-3.0` when the agent has
+    none.
     """
 
     config: Optional[Config]
@@ -326,12 +326,19 @@ class AgentRoutingManualTargetAgentConfigWithID(TypedDict, total=False):
     set **`config.agent_model`** (model tier and tool limits)—use both fields when
     mirroring in-app behavior.
 
+    When a `POST /v1/converse` request omits `config.agent_model`, an **Execute**
+    turn runs the agent's own agent model. An agent that has none, including the
+    default agent used when the request sends no `agent_id`, runs `magpie-3.0`. Set
+    `config.agent_model` to `magpie-2.5` to keep a request on Magpie 2.5, unless
+    Magpie 3.0 is enabled for the calling user in the Datagrid web app: such a
+    request still runs Magpie 3.0.
+
     **Execute** (full tool use, planning, and multi-step reasoning; aligns with
     **Execute** in the web app / `full_agent`):
 
     - `magpie-2.0` — Legacy full-agent model with proactive planning and reasoning.
-    - `magpie-2.5` — Default. Latest full-agent model — faster, more adaptable, and
-      built to handle a broader range of real-world tasks.
+    - `magpie-2.5` — Full-agent model — faster, more adaptable, and built to handle
+      a broader range of real-world tasks.
     - `magpie-1.1` — Previous-generation full agent model.
 
     **Extended** (search-focused; aligns with **Extended** in the web app /
@@ -347,10 +354,10 @@ class AgentRoutingManualTargetAgentConfigWithID(TypedDict, total=False):
     - `llm-only` — Runs a direct LLM conversation with no planning or tool calls. A
       400 error will be returned if tools are specified.
 
-    **BETA**: Magpie 3.0. Behavior and schema may change.
+    **Magpie 3.0**:
 
-    - `magpie-3.0` — **BETA**. Available on the public Converse API. In-app rollout
-      flags do not apply to this request.
+    - `magpie-3.0` — Available on the public Converse API. In-app rollout flags do
+      not apply to this request.
 
     Can also accept any custom string value for future model versions.
     """
@@ -637,12 +644,19 @@ class Config(TypedDict, total=False):
     set **`config.agent_model`** (model tier and tool limits)—use both fields when
     mirroring in-app behavior.
 
+    When a `POST /v1/converse` request omits `config.agent_model`, an **Execute**
+    turn runs the agent's own agent model. An agent that has none, including the
+    default agent used when the request sends no `agent_id`, runs `magpie-3.0`. Set
+    `config.agent_model` to `magpie-2.5` to keep a request on Magpie 2.5, unless
+    Magpie 3.0 is enabled for the calling user in the Datagrid web app: such a
+    request still runs Magpie 3.0.
+
     **Execute** (full tool use, planning, and multi-step reasoning; aligns with
     **Execute** in the web app / `full_agent`):
 
     - `magpie-2.0` — Legacy full-agent model with proactive planning and reasoning.
-    - `magpie-2.5` — Default. Latest full-agent model — faster, more adaptable, and
-      built to handle a broader range of real-world tasks.
+    - `magpie-2.5` — Full-agent model — faster, more adaptable, and built to handle
+      a broader range of real-world tasks.
     - `magpie-1.1` — Previous-generation full agent model.
 
     **Extended** (search-focused; aligns with **Extended** in the web app /
@@ -658,10 +672,10 @@ class Config(TypedDict, total=False):
     - `llm-only` — Runs a direct LLM conversation with no planning or tool calls. A
       400 error will be returned if tools are specified.
 
-    **BETA**: Magpie 3.0. Behavior and schema may change.
+    **Magpie 3.0**:
 
-    - `magpie-3.0` — **BETA**. Available on the public Converse API. In-app rollout
-      flags do not apply to this request.
+    - `magpie-3.0` — Available on the public Converse API. In-app rollout flags do
+      not apply to this request.
 
     Can also accept any custom string value for future model versions.
     """
