@@ -116,6 +116,7 @@ class SearchResource(SyncAPIResource):
         query: str,
         display_type: Optional[Literal["dataset", "document", "image", "channel"]] | Omit = omit,
         limit: Optional[int] | Omit = omit,
+        max_sources: Optional[int] | Omit = omit,
         offset: Optional[int] | Omit = omit,
         record_types: Optional[List[Literal["rows", "tables", "files", "pages", "cells"]]] | Omit = omit,
         skip_ai_generation: Optional[bool] | Omit = omit,
@@ -143,6 +144,11 @@ class SearchResource(SyncAPIResource):
               files and pages are `document`, and channels are `channel`.
 
           limit: Maximum number of search results to consider when generating the answer.
+
+          max_sources: Maximum number of sources cited in `answer` and returned in `sources`, 1-20. The
+              answer is written from the top `limit` results, so no more than `limit` sources
+              can be cited. Honored when paginated search is enabled for the teamspace (Gen
+              Search phase 3).
 
           offset: Number of results to skip before the returned page, for paginating search
               results. Combine with `skip_ai_generation: true` to fetch subsequent pages
@@ -172,6 +178,7 @@ class SearchResource(SyncAPIResource):
                     "query": query,
                     "display_type": display_type,
                     "limit": limit,
+                    "max_sources": max_sources,
                     "offset": offset,
                     "record_types": record_types,
                     "skip_ai_generation": skip_ai_generation,
@@ -341,6 +348,7 @@ class AsyncSearchResource(AsyncAPIResource):
         query: str,
         display_type: Optional[Literal["dataset", "document", "image", "channel"]] | Omit = omit,
         limit: Optional[int] | Omit = omit,
+        max_sources: Optional[int] | Omit = omit,
         offset: Optional[int] | Omit = omit,
         record_types: Optional[List[Literal["rows", "tables", "files", "pages", "cells"]]] | Omit = omit,
         skip_ai_generation: Optional[bool] | Omit = omit,
@@ -368,6 +376,11 @@ class AsyncSearchResource(AsyncAPIResource):
               files and pages are `document`, and channels are `channel`.
 
           limit: Maximum number of search results to consider when generating the answer.
+
+          max_sources: Maximum number of sources cited in `answer` and returned in `sources`, 1-20. The
+              answer is written from the top `limit` results, so no more than `limit` sources
+              can be cited. Honored when paginated search is enabled for the teamspace (Gen
+              Search phase 3).
 
           offset: Number of results to skip before the returned page, for paginating search
               results. Combine with `skip_ai_generation: true` to fetch subsequent pages
@@ -397,6 +410,7 @@ class AsyncSearchResource(AsyncAPIResource):
                     "query": query,
                     "display_type": display_type,
                     "limit": limit,
+                    "max_sources": max_sources,
                     "offset": offset,
                     "record_types": record_types,
                     "skip_ai_generation": skip_ai_generation,

@@ -43,6 +43,7 @@ from .agent_list_params import AgentListParams as AgentListParams
 from .converse_response import ConverseResponse as ConverseResponse
 from .skill_list_params import SkillListParams as SkillListParams
 from .agent_claim_params import AgentClaimParams as AgentClaimParams
+from .agentic_automation import AgenticAutomation as AgenticAutomation
 from .file_create_params import FileCreateParams as FileCreateParams
 from .file_update_params import FileUpdateParams as FileUpdateParams
 from .i_frame_event_type import IFrameEventType as IFrameEventType
@@ -58,6 +59,7 @@ from .agent_update_params import AgentUpdateParams as AgentUpdateParams
 from .attachment_metadata import AttachmentMetadata as AttachmentMetadata
 from .channel_list_params import ChannelListParams as ChannelListParams
 from .connection_provider import ConnectionProvider as ConnectionProvider
+from .data_sharing_opt_in import DataSharingOptIn as DataSharingOptIn
 from .model_list_response import ModelListResponse as ModelListResponse
 from .skill_create_params import SkillCreateParams as SkillCreateParams
 from .skill_update_params import SkillUpdateParams as SkillUpdateParams
@@ -77,6 +79,7 @@ from .redirect_url_response import RedirectURLResponse as RedirectURLResponse
 from .skill_generate_params import SkillGenerateParams as SkillGenerateParams
 from .webhook_create_params import WebhookCreateParams as WebhookCreateParams
 from .webhook_update_params import WebhookUpdateParams as WebhookUpdateParams
+from .agentic_automation_run import AgenticAutomationRun as AgenticAutomationRun
 from .client_converse_params import ClientConverseParams as ClientConverseParams
 from .connection_list_params import ConnectionListParams as ConnectionListParams
 from .search_result_resource import SearchResultResource as SearchResultResource
@@ -106,6 +109,7 @@ from .channel_add_reaction_params import ChannelAddReactionParams as ChannelAddR
 from .channel_list_members_params import ChannelListMembersParams as ChannelListMembersParams
 from .channel_list_threads_params import ChannelListThreadsParams as ChannelListThreadsParams
 from .search_result_resource_type import SearchResultResourceType as SearchResultResourceType
+from .app_event_agentic_automation import AppEventAgenticAutomation as AppEventAgenticAutomation
 from .batch_prediction_list_params import BatchPredictionListParams as BatchPredictionListParams
 from .batch_prediction_result_line import BatchPredictionResultLine as BatchPredictionResultLine
 from .channel_add_members_response import ChannelAddMembersResponse as ChannelAddMembersResponse
@@ -119,9 +123,19 @@ from .batch_prediction_request_counts import BatchPredictionRequestCounts as Bat
 from .connection_provider_list_params import ConnectionProviderListParams as ConnectionProviderListParams
 from .connection_provider_create_params import ConnectionProviderCreateParams as ConnectionProviderCreateParams
 from .connection_provider_update_params import ConnectionProviderUpdateParams as ConnectionProviderUpdateParams
+from .agentic_automation_list_runs_params import AgenticAutomationListRunsParams as AgenticAutomationListRunsParams
 from .channel_list_thread_messages_params import ChannelListThreadMessagesParams as ChannelListThreadMessagesParams
 from .channel_create_thread_message_params import ChannelCreateThreadMessageParams as ChannelCreateThreadMessageParams
 from .webhook_list_active_for_event_params import WebhookListActiveForEventParams as WebhookListActiveForEventParams
+from .agentic_automation_create_event_params import (
+    AgenticAutomationCreateEventParams as AgenticAutomationCreateEventParams,
+)
 from .webhook_list_active_for_event_response import (
     WebhookListActiveForEventResponse as WebhookListActiveForEventResponse,
+)
+from .agentic_automation_create_scheduled_params import (
+    AgenticAutomationCreateScheduledParams as AgenticAutomationCreateScheduledParams,
+)
+from .identity_update_data_sharing_opt_in_params import (
+    IdentityUpdateDataSharingOptInParams as IdentityUpdateDataSharingOptInParams,
 )
