@@ -352,12 +352,20 @@ Methods:
 Types:
 
 ```python
-from datagrid_ai.types import Identity, IdentityProcore, IdentityTeamspace
+from datagrid_ai.types import (
+    DataSharingOptIn,
+    Identity,
+    IdentityProcore,
+    IdentityTeamspace,
+    UpdateDataSharingOptInRequest,
+)
 ```
 
 Methods:
 
 - <code title="get /identity">client.identity.<a href="./src/datagrid_ai/resources/identity.py">retrieve</a>() -> <a href="./src/datagrid_ai/types/identity.py">Identity</a></code>
+- <code title="get /identity/data-sharing-opt-in">client.identity.<a href="./src/datagrid_ai/resources/identity.py">retrieve_data_sharing_opt_in</a>() -> <a href="./src/datagrid_ai/types/data_sharing_opt_in.py">DataSharingOptIn</a></code>
+- <code title="put /identity/data-sharing-opt-in">client.identity.<a href="./src/datagrid_ai/resources/identity.py">update_data_sharing_opt_in</a>(\*\*<a href="src/datagrid_ai/types/identity_update_data_sharing_opt_in_params.py">params</a>) -> <a href="./src/datagrid_ai/types/data_sharing_opt_in.py">DataSharingOptIn</a></code>
 
 # Procore
 

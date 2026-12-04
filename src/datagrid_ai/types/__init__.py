@@ -59,6 +59,7 @@ from .agent_update_params import AgentUpdateParams as AgentUpdateParams
 from .attachment_metadata import AttachmentMetadata as AttachmentMetadata
 from .channel_list_params import ChannelListParams as ChannelListParams
 from .connection_provider import ConnectionProvider as ConnectionProvider
+from .data_sharing_opt_in import DataSharingOptIn as DataSharingOptIn
 from .model_list_response import ModelListResponse as ModelListResponse
 from .skill_create_params import SkillCreateParams as SkillCreateParams
 from .skill_update_params import SkillUpdateParams as SkillUpdateParams
@@ -134,4 +135,7 @@ from .webhook_list_active_for_event_response import (
 )
 from .agentic_automation_create_scheduled_params import (
     AgenticAutomationCreateScheduledParams as AgenticAutomationCreateScheduledParams,
+)
+from .identity_update_data_sharing_opt_in_params import (
+    IdentityUpdateDataSharingOptInParams as IdentityUpdateDataSharingOptInParams,
 )
