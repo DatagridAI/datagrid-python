@@ -35,6 +35,12 @@ class AISource(BaseModel):
     page_numbers: Optional[List[int]] = None
     """Page numbers within a document where the relevant content was found."""
 
+    snippet: Optional[str] = None
+    """
+    A short markdown excerpt of the source text that the answer was grounded on;
+    long text is truncated. Omitted when the source has no text.
+    """
+
     table_name: Optional[str] = None
     """Name of the table this source belongs to, if applicable."""
 
