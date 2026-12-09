@@ -49,11 +49,10 @@ class PolicyResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LlmPolicy:
-        """Returns the LLM providers that the teamspace's Procore company has disabled.
-
-        The
-        list is empty when the account is not linked to a Procore company or the company
-        has not disabled any providers.
+        """
+        Returns the LLM providers that the teamspace's Procore company has disabled, as
+        `provider_id` values. The list is empty when the account is not linked to a
+        Procore company or the company has not disabled any providers.
         """
         return self._get(
             "/models/policy",
@@ -94,11 +93,10 @@ class AsyncPolicyResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LlmPolicy:
-        """Returns the LLM providers that the teamspace's Procore company has disabled.
-
-        The
-        list is empty when the account is not linked to a Procore company or the company
-        has not disabled any providers.
+        """
+        Returns the LLM providers that the teamspace's Procore company has disabled, as
+        `provider_id` values. The list is empty when the account is not linked to a
+        Procore company or the company has not disabled any providers.
         """
         return await self._get(
             "/models/policy",

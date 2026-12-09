@@ -11,10 +11,13 @@ __all__ = ["LlmPolicy"]
 class LlmPolicy(BaseModel):
     """The LLM providers disabled for the teamspace's company."""
 
-    disabled_providers: List[str]
-    """
-    Providers whose models must not be offered, matching the `provider` value on
-    `Model`, e.g. `Anthropic`.
+    disabled_providers: List[Literal["google", "anthropic", "openAI", "amazon", "xAI", "cohere"]]
+    """Providers whose LLMs must not be offered.
+
+    Each value matches `provider_id` on `Model` exactly and covers that provider's
+    models on every serving platform, so `anthropic` covers Anthropic models served
+    through AWS Bedrock too. Applies to `llm` models only; `agent` models are not
+    covered.
     """
 
     object: Literal["llm_policy"]
