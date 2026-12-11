@@ -245,6 +245,21 @@ Methods:
 - <code title="post /skills/{skill_id}/promote">client.skills.<a href="./src/datagrid_ai/resources/skills.py">promote</a>(skill_id) -> <a href="./src/datagrid_ai/types/skill.py">Skill</a></code>
 - <code title="post /skills/builtin/{builtin_key}/reset">client.skills.<a href="./src/datagrid_ai/resources/skills.py">reset_builtin_override</a>(builtin_key) -> None</code>
 
+# AgenticAutomations
+
+Types:
+
+```python
+from datagrid_ai.types import AgenticAutomation, AgenticAutomationRun, AppEventAgenticAutomation
+```
+
+Methods:
+
+- <code title="post /agentic-automations/event">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_event</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_event_params.py">params</a>) -> <a href="./src/datagrid_ai/types/app_event_agentic_automation.py">AppEventAgenticAutomation</a></code>
+- <code title="post /agentic-automations/scheduled">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_scheduled</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_scheduled_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation.py">AgenticAutomation</a></code>
+- <code title="get /agentic-automations/runs">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">list_runs</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_list_runs_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation_run.py">SyncCursorIDPage[AgenticAutomationRun]</a></code>
+- <code title="get /agentic-automations/runs/{id}">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">retrieve_run</a>(id) -> <a href="./src/datagrid_ai/types/agentic_automation_run.py">AgenticAutomationRun</a></code>
+
 # Agents
 
 Types:
@@ -337,12 +352,20 @@ Methods:
 Types:
 
 ```python
-from datagrid_ai.types import Identity, IdentityProcore, IdentityTeamspace
+from datagrid_ai.types import (
+    DataSharingOptIn,
+    Identity,
+    IdentityProcore,
+    IdentityTeamspace,
+    UpdateDataSharingOptInRequest,
+)
 ```
 
 Methods:
 
 - <code title="get /identity">client.identity.<a href="./src/datagrid_ai/resources/identity.py">retrieve</a>() -> <a href="./src/datagrid_ai/types/identity.py">Identity</a></code>
+- <code title="get /identity/data-sharing-opt-in">client.identity.<a href="./src/datagrid_ai/resources/identity.py">retrieve_data_sharing_opt_in</a>() -> <a href="./src/datagrid_ai/types/data_sharing_opt_in.py">DataSharingOptIn</a></code>
+- <code title="put /identity/data-sharing-opt-in">client.identity.<a href="./src/datagrid_ai/resources/identity.py">update_data_sharing_opt_in</a>(\*\*<a href="src/datagrid_ai/types/identity_update_data_sharing_opt_in_params.py">params</a>) -> <a href="./src/datagrid_ai/types/data_sharing_opt_in.py">DataSharingOptIn</a></code>
 
 # Procore
 
@@ -403,7 +426,19 @@ from datagrid_ai.types import Model, ModelListResponse
 
 Methods:
 
-- <code title="get /models">client.models.<a href="./src/datagrid_ai/resources/models.py">list</a>() -> <a href="./src/datagrid_ai/types/model_list_response.py">ModelListResponse</a></code>
+- <code title="get /models">client.models.<a href="./src/datagrid_ai/resources/models/models.py">list</a>() -> <a href="./src/datagrid_ai/types/model_list_response.py">ModelListResponse</a></code>
+
+## Policy
+
+Types:
+
+```python
+from datagrid_ai.types.models import LlmPolicy
+```
+
+Methods:
+
+- <code title="get /models/policy">client.models.policy.<a href="./src/datagrid_ai/resources/models/policy.py">retrieve</a>() -> <a href="./src/datagrid_ai/types/models/llm_policy.py">LlmPolicy</a></code>
 
 # Memory
 

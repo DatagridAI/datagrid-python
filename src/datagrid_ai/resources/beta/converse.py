@@ -84,8 +84,7 @@ class ConverseResource(SyncAPIResource):
         Inline skills are made **available** to the agent, not force-applied. Supplying
         a skill does not guarantee the agent follows its procedure. Request-scoped
         skills require a skills-capable agent model set via `config.agent_model`: Magpie
-        2.5, Magpie 2.5 Reporting, or Magpie 3.0. Any other model (including Magpie 2.5
-        Flash) returns a `400`.
+        2.5 or Magpie 3.0. Any other model (including Magpie 2.5 Flash) returns a `400`.
 
         The request body is the stable Converse body plus the optional top-level
         `skills` array; all other behavior matches `POST /converse`.
@@ -112,9 +111,10 @@ class ConverseResource(SyncAPIResource):
               (`full_agent`). When set to `auto`, the request also runs as **Execute**
               (`full_agent`); Auto is currently accepted for compatibility but does not
               predict Ask, Extended, or Execute per message. When set to a concrete mode, that
-              concrete mode is used directly. The default `agent_model` for Execute is
-              `magpie-2.5` unless `config.agent_model` explicitly sets another supported
-              model.
+              concrete mode is used directly. When `config.agent_model` is omitted, Execute
+              runs the agent's own agent model, or `magpie-3.0` when the agent has none.
+              Extended runs on Magpie 3.0 with the same tools as Execute, unless
+              `config.agent_model` sets a model that is not retired, such as `magpie-2.5`.
 
           config: Override the agent config for this converse call. This is applied as a partial
               override.
@@ -133,9 +133,9 @@ class ConverseResource(SyncAPIResource):
           generate_title: Determines whether generated_title metadata should be included. Defaults to
               false. generated_title is emitted only when this flag is explicitly true.
 
-          include_steps: When set to false, tool call and reasoning step events are omitted from SSE
-              streams. Non-streaming responses always include the tool_calls and reasoning
-              fields (as null when empty).
+          include_steps: When set to false, tool call, reasoning step and delegation events are omitted
+              from SSE streams. Non-streaming responses always include the tool_calls and
+              reasoning fields (as null when empty).
 
           reference_date: Optional deterministic reference date override in YYYY-MM-DD format. Must be a
               real calendar date (for example, rejects impossible dates like 2026-02-31). When
@@ -280,8 +280,7 @@ class AsyncConverseResource(AsyncAPIResource):
         Inline skills are made **available** to the agent, not force-applied. Supplying
         a skill does not guarantee the agent follows its procedure. Request-scoped
         skills require a skills-capable agent model set via `config.agent_model`: Magpie
-        2.5, Magpie 2.5 Reporting, or Magpie 3.0. Any other model (including Magpie 2.5
-        Flash) returns a `400`.
+        2.5 or Magpie 3.0. Any other model (including Magpie 2.5 Flash) returns a `400`.
 
         The request body is the stable Converse body plus the optional top-level
         `skills` array; all other behavior matches `POST /converse`.
@@ -308,9 +307,10 @@ class AsyncConverseResource(AsyncAPIResource):
               (`full_agent`). When set to `auto`, the request also runs as **Execute**
               (`full_agent`); Auto is currently accepted for compatibility but does not
               predict Ask, Extended, or Execute per message. When set to a concrete mode, that
-              concrete mode is used directly. The default `agent_model` for Execute is
-              `magpie-2.5` unless `config.agent_model` explicitly sets another supported
-              model.
+              concrete mode is used directly. When `config.agent_model` is omitted, Execute
+              runs the agent's own agent model, or `magpie-3.0` when the agent has none.
+              Extended runs on Magpie 3.0 with the same tools as Execute, unless
+              `config.agent_model` sets a model that is not retired, such as `magpie-2.5`.
 
           config: Override the agent config for this converse call. This is applied as a partial
               override.
@@ -329,9 +329,9 @@ class AsyncConverseResource(AsyncAPIResource):
           generate_title: Determines whether generated_title metadata should be included. Defaults to
               false. generated_title is emitted only when this flag is explicitly true.
 
-          include_steps: When set to false, tool call and reasoning step events are omitted from SSE
-              streams. Non-streaming responses always include the tool_calls and reasoning
-              fields (as null when empty).
+          include_steps: When set to false, tool call, reasoning step and delegation events are omitted
+              from SSE streams. Non-streaming responses always include the tool_calls and
+              reasoning fields (as null when empty).
 
           reference_date: Optional deterministic reference date override in YYYY-MM-DD format. Must be a
               real calendar date (for example, rejects impossible dates like 2026-02-31). When

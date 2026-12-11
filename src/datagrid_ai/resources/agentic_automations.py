@@ -1,0 +1,721 @@
+# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+from __future__ import annotations
+
+from typing import List, Optional
+from typing_extensions import Literal
+
+import httpx
+
+from ..types import (
+    agentic_automation_list_runs_params,
+    agentic_automation_create_event_params,
+    agentic_automation_create_scheduled_params,
+)
+from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from .._utils import path_template, maybe_transform, async_maybe_transform
+from .._compat import cached_property
+from .._resource import SyncAPIResource, AsyncAPIResource
+from .._response import (
+    to_raw_response_wrapper,
+    to_streamed_response_wrapper,
+    async_to_raw_response_wrapper,
+    async_to_streamed_response_wrapper,
+)
+from ..pagination import SyncCursorIDPage, AsyncCursorIDPage
+from .._base_client import AsyncPaginator, make_request_options
+from ..types.agentic_automation import AgenticAutomation
+from ..types.agentic_automation_run import AgenticAutomationRun
+from ..types.app_event_agentic_automation import AppEventAgenticAutomation
+
+__all__ = ["AgenticAutomationsResource", "AsyncAgenticAutomationsResource"]
+
+
+class AgenticAutomationsResource(SyncAPIResource):
+    @cached_property
+    def with_raw_response(self) -> AgenticAutomationsResourceWithRawResponse:
+        """
+        This property can be used as a prefix for any HTTP method call to return
+        the raw response object instead of the parsed content.
+
+        For more information, see https://www.github.com/DatagridAI/datagrid-python#accessing-raw-response-data-eg-headers
+        """
+        return AgenticAutomationsResourceWithRawResponse(self)
+
+    @cached_property
+    def with_streaming_response(self) -> AgenticAutomationsResourceWithStreamingResponse:
+        """
+        An alternative to `.with_raw_response` that doesn't eagerly read the response body.
+
+        For more information, see https://www.github.com/DatagridAI/datagrid-python#with_streaming_response
+        """
+        return AgenticAutomationsResourceWithStreamingResponse(self)
+
+    def create_event(
+        self,
+        *,
+        agent_id: str,
+        application_id: str,
+        name: str,
+        trigger_event: str,
+        description: Optional[str] | Omit = omit,
+        enabled: Optional[bool] | Omit = omit,
+        output_channel_id: Optional[str] | Omit = omit,
+        output_channel_type: Optional[str] | Omit = omit,
+        run_conditions: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AppEventAgenticAutomation:
+        """Create an automation that runs an agent when an event happens in a connected
+        app.
+
+        When `enabled` is `true`, the webhook for the app is registered before the
+        automation is saved. If the save fails, the webhook is removed again. `agent_id`
+        is the ID of the agent and is in the body. The caller needs the manage
+        automations permission.
+
+        Args:
+          agent_id: The ID of the agent this automation runs.
+
+          application_id: The connector that sends the event.
+
+          name: Human-readable name for the automation.
+
+          trigger_event: The event to run on, in the form `resource:event`.
+
+          description: Optional free-text description of what this automation does.
+
+          enabled: Whether the automation is active. When `true`, the app webhook is registered
+              during this request. When `false`, no webhook is registered and the automation
+              is saved paused. Defaults to `true` when omitted or null.
+
+          output_channel_id: Optional additional delivery address.
+
+          output_channel_type: Optional additional delivery transport.
+
+          run_conditions: Optional free-text conditions an event must meet before the agent runs.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._post(
+            "/agentic-automations/event",
+            body=maybe_transform(
+                {
+                    "agent_id": agent_id,
+                    "application_id": application_id,
+                    "name": name,
+                    "trigger_event": trigger_event,
+                    "description": description,
+                    "enabled": enabled,
+                    "output_channel_id": output_channel_id,
+                    "output_channel_type": output_channel_type,
+                    "run_conditions": run_conditions,
+                },
+                agentic_automation_create_event_params.AgenticAutomationCreateEventParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AppEventAgenticAutomation,
+        )
+
+    def create_scheduled(
+        self,
+        *,
+        agent_id: str,
+        cron: str,
+        name: str,
+        description: Optional[str] | Omit = omit,
+        enabled: Optional[bool] | Omit = omit,
+        timezone: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AgenticAutomation:
+        """Create a scheduled automation for an agent.
+
+        The automation fires on the given
+        cron schedule and runs the agent. `agent_id` is in the body. Schedules must fire
+        at most once every 15 minutes.
+
+        Args:
+          agent_id: The ID of the agent this automation runs.
+
+          cron: Five-field cron expression (minute hour day month day-of-week) controlling when
+              the automation fires. Seconds are not supported. The schedule must fire at most
+              once every 15 minutes.
+
+          name: Human-readable name for the automation.
+
+          description: Optional free-text description of what this automation does.
+
+          enabled: Whether the automation should be active immediately after creation. Defaults to
+              `true` when omitted or null.
+
+          timezone: IANA timezone identifier in which `cron` is interpreted. Defaults to `"UTC"`
+              when omitted.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._post(
+            "/agentic-automations/scheduled",
+            body=maybe_transform(
+                {
+                    "agent_id": agent_id,
+                    "cron": cron,
+                    "name": name,
+                    "description": description,
+                    "enabled": enabled,
+                    "timezone": timezone,
+                },
+                agentic_automation_create_scheduled_params.AgenticAutomationCreateScheduledParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AgenticAutomation,
+        )
+
+    def list_runs(
+        self,
+        *,
+        after: str | Omit = omit,
+        agent_id: str | Omit = omit,
+        before: str | Omit = omit,
+        invocation: List[Literal["automatic", "manual", "test"]] | Omit = omit,
+        limit: int | Omit = omit,
+        resource_id: str | Omit = omit,
+        resource_type: str | Omit = omit,
+        status: Literal[
+            "queued",
+            "running",
+            "succeeded",
+            "failed",
+            "cancelling",
+            "cancelled",
+            "awaiting_approval",
+            "needs_attention",
+            "timed_out",
+        ]
+        | Omit = omit,
+        type: Literal["scheduled", "app_event"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SyncCursorIDPage[AgenticAutomationRun]:
+        """List runs of agentic automations, newest first.
+
+        With no filters, the list has
+        every run in the caller's teamspace. `agent_id` keeps the runs of one agent, and
+        an unknown agent gives an empty list. `resource_type` is the kind of record, for
+        example `Submittals`, and `resource_id` is the id of the record, as a string;
+        either one keeps only app-event runs on matching records. Add `type` to keep
+        only scheduled or only app-event runs, `status` to keep one status, and
+        `invocation` to keep only some ways a run started, for example
+        `automatic,manual` to leave out test runs. All filters can be combined. Page
+        with the `id` of the last or first run as `after` / `before`; send both to list
+        only the runs between two runs. Each run carries `result` and
+        `structured_result`.
+
+        Args:
+          after: A cursor to use in pagination. `after` is an object ID that defines your place
+              in the list. For example, if you make a list request and receive 100 objects,
+              ending with `obj_foo`, your subsequent call can include `after=obj_foo` to fetch
+              the next page of the list.
+
+          agent_id: The ID of the agent whose runs to list.
+
+          before: A cursor to use in pagination. `before` is an object ID that defines your place
+              in the list. For example, if you make a list request and receive 100 objects,
+              starting with `obj_bar`, your subsequent call can include `before=obj_bar` to
+              fetch the previous page of the list.
+
+          invocation: Keep only runs that started this way. A comma-separated list, for example
+              `automatic,manual` to leave out test runs. All runs appear when omitted.
+
+          limit: The limit on the number of objects to return, ranging between 1 and 100.
+
+          resource_id: The id of the record, for example the Submittal's id, as a string. Keeps only
+              app-event runs on records with this id. Add `resource_type` if ids can repeat
+              across kinds.
+
+          resource_type: The kind of record, for example `Submittals`. Keeps only app-event runs on
+              records of this kind.
+
+          status: Keep only runs in this status.
+
+          type: Keep only runs of this kind: `scheduled` for runs started by a schedule,
+              `app_event` for runs started by an app event.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
+            "/agentic-automations/runs",
+            page=SyncCursorIDPage[AgenticAutomationRun],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "after": after,
+                        "agent_id": agent_id,
+                        "before": before,
+                        "invocation": invocation,
+                        "limit": limit,
+                        "resource_id": resource_id,
+                        "resource_type": resource_type,
+                        "status": status,
+                        "type": type,
+                    },
+                    agentic_automation_list_runs_params.AgenticAutomationListRunsParams,
+                ),
+            ),
+            model=AgenticAutomationRun,
+        )
+
+    def retrieve_run(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AgenticAutomationRun:
+        """Get one run of an agentic automation by its ID.
+
+        Use it to check whether a run
+        has finished, how it ended, and what it answered in `result` and
+        `structured_result`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._get(
+            path_template("/agentic-automations/runs/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AgenticAutomationRun,
+        )
+
+
+class AsyncAgenticAutomationsResource(AsyncAPIResource):
+    @cached_property
+    def with_raw_response(self) -> AsyncAgenticAutomationsResourceWithRawResponse:
+        """
+        This property can be used as a prefix for any HTTP method call to return
+        the raw response object instead of the parsed content.
+
+        For more information, see https://www.github.com/DatagridAI/datagrid-python#accessing-raw-response-data-eg-headers
+        """
+        return AsyncAgenticAutomationsResourceWithRawResponse(self)
+
+    @cached_property
+    def with_streaming_response(self) -> AsyncAgenticAutomationsResourceWithStreamingResponse:
+        """
+        An alternative to `.with_raw_response` that doesn't eagerly read the response body.
+
+        For more information, see https://www.github.com/DatagridAI/datagrid-python#with_streaming_response
+        """
+        return AsyncAgenticAutomationsResourceWithStreamingResponse(self)
+
+    async def create_event(
+        self,
+        *,
+        agent_id: str,
+        application_id: str,
+        name: str,
+        trigger_event: str,
+        description: Optional[str] | Omit = omit,
+        enabled: Optional[bool] | Omit = omit,
+        output_channel_id: Optional[str] | Omit = omit,
+        output_channel_type: Optional[str] | Omit = omit,
+        run_conditions: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AppEventAgenticAutomation:
+        """Create an automation that runs an agent when an event happens in a connected
+        app.
+
+        When `enabled` is `true`, the webhook for the app is registered before the
+        automation is saved. If the save fails, the webhook is removed again. `agent_id`
+        is the ID of the agent and is in the body. The caller needs the manage
+        automations permission.
+
+        Args:
+          agent_id: The ID of the agent this automation runs.
+
+          application_id: The connector that sends the event.
+
+          name: Human-readable name for the automation.
+
+          trigger_event: The event to run on, in the form `resource:event`.
+
+          description: Optional free-text description of what this automation does.
+
+          enabled: Whether the automation is active. When `true`, the app webhook is registered
+              during this request. When `false`, no webhook is registered and the automation
+              is saved paused. Defaults to `true` when omitted or null.
+
+          output_channel_id: Optional additional delivery address.
+
+          output_channel_type: Optional additional delivery transport.
+
+          run_conditions: Optional free-text conditions an event must meet before the agent runs.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._post(
+            "/agentic-automations/event",
+            body=await async_maybe_transform(
+                {
+                    "agent_id": agent_id,
+                    "application_id": application_id,
+                    "name": name,
+                    "trigger_event": trigger_event,
+                    "description": description,
+                    "enabled": enabled,
+                    "output_channel_id": output_channel_id,
+                    "output_channel_type": output_channel_type,
+                    "run_conditions": run_conditions,
+                },
+                agentic_automation_create_event_params.AgenticAutomationCreateEventParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AppEventAgenticAutomation,
+        )
+
+    async def create_scheduled(
+        self,
+        *,
+        agent_id: str,
+        cron: str,
+        name: str,
+        description: Optional[str] | Omit = omit,
+        enabled: Optional[bool] | Omit = omit,
+        timezone: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AgenticAutomation:
+        """Create a scheduled automation for an agent.
+
+        The automation fires on the given
+        cron schedule and runs the agent. `agent_id` is in the body. Schedules must fire
+        at most once every 15 minutes.
+
+        Args:
+          agent_id: The ID of the agent this automation runs.
+
+          cron: Five-field cron expression (minute hour day month day-of-week) controlling when
+              the automation fires. Seconds are not supported. The schedule must fire at most
+              once every 15 minutes.
+
+          name: Human-readable name for the automation.
+
+          description: Optional free-text description of what this automation does.
+
+          enabled: Whether the automation should be active immediately after creation. Defaults to
+              `true` when omitted or null.
+
+          timezone: IANA timezone identifier in which `cron` is interpreted. Defaults to `"UTC"`
+              when omitted.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._post(
+            "/agentic-automations/scheduled",
+            body=await async_maybe_transform(
+                {
+                    "agent_id": agent_id,
+                    "cron": cron,
+                    "name": name,
+                    "description": description,
+                    "enabled": enabled,
+                    "timezone": timezone,
+                },
+                agentic_automation_create_scheduled_params.AgenticAutomationCreateScheduledParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AgenticAutomation,
+        )
+
+    def list_runs(
+        self,
+        *,
+        after: str | Omit = omit,
+        agent_id: str | Omit = omit,
+        before: str | Omit = omit,
+        invocation: List[Literal["automatic", "manual", "test"]] | Omit = omit,
+        limit: int | Omit = omit,
+        resource_id: str | Omit = omit,
+        resource_type: str | Omit = omit,
+        status: Literal[
+            "queued",
+            "running",
+            "succeeded",
+            "failed",
+            "cancelling",
+            "cancelled",
+            "awaiting_approval",
+            "needs_attention",
+            "timed_out",
+        ]
+        | Omit = omit,
+        type: Literal["scheduled", "app_event"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncPaginator[AgenticAutomationRun, AsyncCursorIDPage[AgenticAutomationRun]]:
+        """List runs of agentic automations, newest first.
+
+        With no filters, the list has
+        every run in the caller's teamspace. `agent_id` keeps the runs of one agent, and
+        an unknown agent gives an empty list. `resource_type` is the kind of record, for
+        example `Submittals`, and `resource_id` is the id of the record, as a string;
+        either one keeps only app-event runs on matching records. Add `type` to keep
+        only scheduled or only app-event runs, `status` to keep one status, and
+        `invocation` to keep only some ways a run started, for example
+        `automatic,manual` to leave out test runs. All filters can be combined. Page
+        with the `id` of the last or first run as `after` / `before`; send both to list
+        only the runs between two runs. Each run carries `result` and
+        `structured_result`.
+
+        Args:
+          after: A cursor to use in pagination. `after` is an object ID that defines your place
+              in the list. For example, if you make a list request and receive 100 objects,
+              ending with `obj_foo`, your subsequent call can include `after=obj_foo` to fetch
+              the next page of the list.
+
+          agent_id: The ID of the agent whose runs to list.
+
+          before: A cursor to use in pagination. `before` is an object ID that defines your place
+              in the list. For example, if you make a list request and receive 100 objects,
+              starting with `obj_bar`, your subsequent call can include `before=obj_bar` to
+              fetch the previous page of the list.
+
+          invocation: Keep only runs that started this way. A comma-separated list, for example
+              `automatic,manual` to leave out test runs. All runs appear when omitted.
+
+          limit: The limit on the number of objects to return, ranging between 1 and 100.
+
+          resource_id: The id of the record, for example the Submittal's id, as a string. Keeps only
+              app-event runs on records with this id. Add `resource_type` if ids can repeat
+              across kinds.
+
+          resource_type: The kind of record, for example `Submittals`. Keeps only app-event runs on
+              records of this kind.
+
+          status: Keep only runs in this status.
+
+          type: Keep only runs of this kind: `scheduled` for runs started by a schedule,
+              `app_event` for runs started by an app event.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
+            "/agentic-automations/runs",
+            page=AsyncCursorIDPage[AgenticAutomationRun],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "after": after,
+                        "agent_id": agent_id,
+                        "before": before,
+                        "invocation": invocation,
+                        "limit": limit,
+                        "resource_id": resource_id,
+                        "resource_type": resource_type,
+                        "status": status,
+                        "type": type,
+                    },
+                    agentic_automation_list_runs_params.AgenticAutomationListRunsParams,
+                ),
+            ),
+            model=AgenticAutomationRun,
+        )
+
+    async def retrieve_run(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AgenticAutomationRun:
+        """Get one run of an agentic automation by its ID.
+
+        Use it to check whether a run
+        has finished, how it ended, and what it answered in `result` and
+        `structured_result`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._get(
+            path_template("/agentic-automations/runs/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AgenticAutomationRun,
+        )
+
+
+class AgenticAutomationsResourceWithRawResponse:
+    def __init__(self, agentic_automations: AgenticAutomationsResource) -> None:
+        self._agentic_automations = agentic_automations
+
+        self.create_event = to_raw_response_wrapper(
+            agentic_automations.create_event,
+        )
+        self.create_scheduled = to_raw_response_wrapper(
+            agentic_automations.create_scheduled,
+        )
+        self.list_runs = to_raw_response_wrapper(
+            agentic_automations.list_runs,
+        )
+        self.retrieve_run = to_raw_response_wrapper(
+            agentic_automations.retrieve_run,
+        )
+
+
+class AsyncAgenticAutomationsResourceWithRawResponse:
+    def __init__(self, agentic_automations: AsyncAgenticAutomationsResource) -> None:
+        self._agentic_automations = agentic_automations
+
+        self.create_event = async_to_raw_response_wrapper(
+            agentic_automations.create_event,
+        )
+        self.create_scheduled = async_to_raw_response_wrapper(
+            agentic_automations.create_scheduled,
+        )
+        self.list_runs = async_to_raw_response_wrapper(
+            agentic_automations.list_runs,
+        )
+        self.retrieve_run = async_to_raw_response_wrapper(
+            agentic_automations.retrieve_run,
+        )
+
+
+class AgenticAutomationsResourceWithStreamingResponse:
+    def __init__(self, agentic_automations: AgenticAutomationsResource) -> None:
+        self._agentic_automations = agentic_automations
+
+        self.create_event = to_streamed_response_wrapper(
+            agentic_automations.create_event,
+        )
+        self.create_scheduled = to_streamed_response_wrapper(
+            agentic_automations.create_scheduled,
+        )
+        self.list_runs = to_streamed_response_wrapper(
+            agentic_automations.list_runs,
+        )
+        self.retrieve_run = to_streamed_response_wrapper(
+            agentic_automations.retrieve_run,
+        )
+
+
+class AsyncAgenticAutomationsResourceWithStreamingResponse:
+    def __init__(self, agentic_automations: AsyncAgenticAutomationsResource) -> None:
+        self._agentic_automations = agentic_automations
+
+        self.create_event = async_to_streamed_response_wrapper(
+            agentic_automations.create_event,
+        )
+        self.create_scheduled = async_to_streamed_response_wrapper(
+            agentic_automations.create_scheduled,
+        )
+        self.list_runs = async_to_streamed_response_wrapper(
+            agentic_automations.list_runs,
+        )
+        self.retrieve_run = async_to_streamed_response_wrapper(
+            agentic_automations.retrieve_run,
+        )

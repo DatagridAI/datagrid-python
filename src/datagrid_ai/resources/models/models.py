@@ -4,22 +4,34 @@ from __future__ import annotations
 
 import httpx
 
-from .._types import Body, Query, Headers, NotGiven, not_given
-from .._compat import cached_property
-from .._resource import SyncAPIResource, AsyncAPIResource
-from .._response import (
+from .policy import (
+    PolicyResource,
+    AsyncPolicyResource,
+    PolicyResourceWithRawResponse,
+    AsyncPolicyResourceWithRawResponse,
+    PolicyResourceWithStreamingResponse,
+    AsyncPolicyResourceWithStreamingResponse,
+)
+from ..._types import Body, Query, Headers, NotGiven, not_given
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from .._base_client import make_request_options
-from ..types.model_list_response import ModelListResponse
+from ..._base_client import make_request_options
+from ...types.model_list_response import ModelListResponse
 
 __all__ = ["ModelsResource", "AsyncModelsResource"]
 
 
 class ModelsResource(SyncAPIResource):
+    @cached_property
+    def policy(self) -> PolicyResource:
+        return PolicyResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> ModelsResourceWithRawResponse:
         """
@@ -64,6 +76,10 @@ class ModelsResource(SyncAPIResource):
 
 
 class AsyncModelsResource(AsyncAPIResource):
+    @cached_property
+    def policy(self) -> AsyncPolicyResource:
+        return AsyncPolicyResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> AsyncModelsResourceWithRawResponse:
         """
@@ -115,6 +131,10 @@ class ModelsResourceWithRawResponse:
             models.list,
         )
 
+    @cached_property
+    def policy(self) -> PolicyResourceWithRawResponse:
+        return PolicyResourceWithRawResponse(self._models.policy)
+
 
 class AsyncModelsResourceWithRawResponse:
     def __init__(self, models: AsyncModelsResource) -> None:
@@ -123,6 +143,10 @@ class AsyncModelsResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             models.list,
         )
+
+    @cached_property
+    def policy(self) -> AsyncPolicyResourceWithRawResponse:
+        return AsyncPolicyResourceWithRawResponse(self._models.policy)
 
 
 class ModelsResourceWithStreamingResponse:
@@ -133,6 +157,10 @@ class ModelsResourceWithStreamingResponse:
             models.list,
         )
 
+    @cached_property
+    def policy(self) -> PolicyResourceWithStreamingResponse:
+        return PolicyResourceWithStreamingResponse(self._models.policy)
+
 
 class AsyncModelsResourceWithStreamingResponse:
     def __init__(self, models: AsyncModelsResource) -> None:
@@ -141,3 +169,7 @@ class AsyncModelsResourceWithStreamingResponse:
         self.list = async_to_streamed_response_wrapper(
             models.list,
         )
+
+    @cached_property
+    def policy(self) -> AsyncPolicyResourceWithStreamingResponse:
+        return AsyncPolicyResourceWithStreamingResponse(self._models.policy)
