@@ -552,6 +552,8 @@ class Datagrid(SyncAPIClient):
               predict Ask, Extended, or Execute per message. When set to a concrete mode, that
               concrete mode is used directly. When `config.agent_model` is omitted, Execute
               runs the agent's own agent model, or `magpie-3.0` when the agent has none.
+              Extended runs on Magpie 3.0 with the same tools as Execute, unless
+              `config.agent_model` sets a model that is not retired, such as `magpie-2.5`.
 
           config: Override the agent config for this converse call. This is applied as a partial
               override.
@@ -1117,6 +1119,8 @@ class AsyncDatagrid(AsyncAPIClient):
               predict Ask, Extended, or Execute per message. When set to a concrete mode, that
               concrete mode is used directly. When `config.agent_model` is omitted, Execute
               runs the agent's own agent model, or `magpie-3.0` when the agent has none.
+              Extended runs on Magpie 3.0 with the same tools as Execute, unless
+              `config.agent_model` sets a model that is not retired, such as `magpie-2.5`.
 
           config: Override the agent config for this converse call. This is applied as a partial
               override.
