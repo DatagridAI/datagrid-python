@@ -25,6 +25,8 @@ __all__ = [
     "ContentMessageContentVoiceTimelineEventCitationSource",
     "ContentMessageContentVoiceTimelineEventCitationSourceField",
     "ContentMessageContentFile",
+    "ContentMessageContentAction",
+    "ContentMessageContentActionAction",
     "Credits",
 ]
 
@@ -395,8 +397,68 @@ class ContentMessageContentFile(BaseModel):
     type: Literal["input_file"]
 
 
+class ContentMessageContentActionAction(BaseModel):
+    """
+    A staged human-in-the-loop confirmPayload action recorded on a conversation message, carrying its current lifecycle status.
+    """
+
+    copilot_id: str
+    """Copilot that owns the persisted payload.
+
+    The specialist id when a specialist prepared the panel, otherwise the responding
+    `agent_id`.
+    """
+
+    explanation: str
+    """Agent explanation of the staged action."""
+
+    payload_id: str
+    """ID of the persisted ActionPayload, scoped by `copilot_id` rather than
+    `agent_id`.
+
+    Reviewing, submitting, or cancelling a staged payload is supported for
+    first-party clients only and is not exposed in the public API.
+    """
+
+    status: Literal["staging", "complete", "cancelled"]
+    """
+    Current lifecycle status of the persisted ActionPayload: `staging` while
+    awaiting review, `complete` after an approved execution, or `cancelled` when
+    discarded.
+    """
+
+    title: str
+    """Human-readable action title shown on the review sheet."""
+
+    tool_id: str
+    """
+    Tool identifier that produced the staged payload (for example an MCP create tool
+    id).
+    """
+
+    type: Literal["confirmPayload"]
+
+
+class ContentMessageContentAction(BaseModel):
+    """A human-in-the-loop action panel staged on an agent message."""
+
+    action: ContentMessageContentActionAction
+    """
+    A staged human-in-the-loop confirmPayload action recorded on a conversation
+    message, carrying its current lifecycle status.
+    """
+
+    type: Literal["action"]
+
+
 Content: TypeAlias = Annotated[
-    Union[ContentMessageContentText, ContentMessageContentJson, ContentMessageContentVoice, ContentMessageContentFile],
+    Union[
+        ContentMessageContentText,
+        ContentMessageContentJson,
+        ContentMessageContentVoice,
+        ContentMessageContentFile,
+        ContentMessageContentAction,
+    ],
     PropertyInfo(discriminator="type"),
 ]
 
