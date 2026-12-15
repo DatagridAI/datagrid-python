@@ -35,7 +35,9 @@ class BatchPrediction(BaseModel):
     error: Optional[ProblemDetails] = None
     """
     Batch-level terminal error details for `failed`, `cancelled`, or `expired`
-    batches; otherwise `null`.
+    batches, and for a `completed` batch that a credit cap or running out of credits
+    stopped early (`daily_credit_cap_reached`, `monthly_credit_cap_reached`, or
+    `credits_exhausted`); otherwise `null`.
     """
 
     expired_at: Optional[datetime] = None

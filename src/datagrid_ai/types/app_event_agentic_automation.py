@@ -63,7 +63,7 @@ class AppEventAgenticAutomation(BaseModel):
     """Whether the automation is active."""
 
     kind: Literal["app_event"]
-    """What the automation is. `app_event` for this route."""
+    """What the automation is. `app_event` for an app-event automation."""
 
     last_updated_by_id: str
     """The user who last updated the automation."""

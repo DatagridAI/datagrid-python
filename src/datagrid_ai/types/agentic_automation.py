@@ -52,7 +52,7 @@ class AgenticAutomation(BaseModel):
     """Whether the automation is active. When `false` the schedule is paused."""
 
     kind: Literal["scheduled"]
-    """What the automation is. `scheduled` for this route."""
+    """What the automation is. `scheduled` for a scheduled automation."""
 
     last_run_at: Optional[datetime] = None
     """ISO 8601 timestamp of the latest run. Null until a run exists."""
@@ -67,10 +67,10 @@ class AgenticAutomation(BaseModel):
     """The object type, always 'agentic_automation'."""
 
     output_channel_id: Optional[str] = None
-    """Additional delivery address, when one is stored. Not set by this route."""
+    """Additional delivery address, when one is stored."""
 
     output_channel_type: Optional[str] = None
-    """Additional delivery transport, when one is stored. Not set by this route."""
+    """Additional delivery transport, when one is stored."""
 
     scheduled: Scheduled
 

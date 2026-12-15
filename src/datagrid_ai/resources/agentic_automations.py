@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Any, List, Optional, cast
 from typing_extensions import Literal
 
 import httpx
@@ -12,7 +12,7 @@ from ..types import (
     agentic_automation_create_event_params,
     agentic_automation_create_scheduled_params,
 )
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
@@ -26,6 +26,7 @@ from ..pagination import SyncCursorIDPage, AsyncCursorIDPage
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.agentic_automation import AgenticAutomation
 from ..types.agentic_automation_run import AgenticAutomationRun
+from ..types.any_agentic_automation import AnyAgenticAutomation
 from ..types.app_event_agentic_automation import AppEventAgenticAutomation
 
 __all__ = ["AgenticAutomationsResource", "AsyncAgenticAutomationsResource"]
@@ -50,6 +51,88 @@ class AgenticAutomationsResource(SyncAPIResource):
         For more information, see https://www.github.com/DatagridAI/datagrid-python#with_streaming_response
         """
         return AgenticAutomationsResourceWithStreamingResponse(self)
+
+    def retrieve(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AnyAgenticAutomation:
+        """Get one agentic automation by its ID.
+
+        The response has the same shape that
+        creating the automation returns, with its current values: a scheduled automation
+        has `kind` set to `scheduled` and `last_run_at` set to its latest run (null
+        until it has run), and an app-event automation has `kind` set to `app_event`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return cast(
+            AnyAgenticAutomation,
+            self._get(
+                path_template("/agentic-automations/{id}", id=id),
+                options=make_request_options(
+                    extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                ),
+                cast_to=cast(
+                    Any, AnyAgenticAutomation
+                ),  # Union types cannot be passed in as arguments in the type system
+            ),
+        )
+
+    def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """Delete an automation.
+
+        It stops running and leaves the lists, but its run history
+        stays readable. For an app-event automation, the app's webhook is removed first.
+        If the app cannot remove it, nothing is deleted and the call returns 502. Retry
+        the delete. Deleting a scheduled automation needs the delete permission on
+        navigation items. Deleting an app-event automation also needs the manage
+        automations permission. Only Procore app-event automations can be deleted.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._delete(
+            path_template("/agentic-automations/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
 
     def create_event(
         self,
@@ -360,6 +443,88 @@ class AsyncAgenticAutomationsResource(AsyncAPIResource):
         """
         return AsyncAgenticAutomationsResourceWithStreamingResponse(self)
 
+    async def retrieve(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AnyAgenticAutomation:
+        """Get one agentic automation by its ID.
+
+        The response has the same shape that
+        creating the automation returns, with its current values: a scheduled automation
+        has `kind` set to `scheduled` and `last_run_at` set to its latest run (null
+        until it has run), and an app-event automation has `kind` set to `app_event`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return cast(
+            AnyAgenticAutomation,
+            await self._get(
+                path_template("/agentic-automations/{id}", id=id),
+                options=make_request_options(
+                    extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                ),
+                cast_to=cast(
+                    Any, AnyAgenticAutomation
+                ),  # Union types cannot be passed in as arguments in the type system
+            ),
+        )
+
+    async def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """Delete an automation.
+
+        It stops running and leaves the lists, but its run history
+        stays readable. For an app-event automation, the app's webhook is removed first.
+        If the app cannot remove it, nothing is deleted and the call returns 502. Retry
+        the delete. Deleting a scheduled automation needs the delete permission on
+        navigation items. Deleting an app-event automation also needs the manage
+        automations permission. Only Procore app-event automations can be deleted.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._delete(
+            path_template("/agentic-automations/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     async def create_event(
         self,
         *,
@@ -653,6 +818,12 @@ class AgenticAutomationsResourceWithRawResponse:
     def __init__(self, agentic_automations: AgenticAutomationsResource) -> None:
         self._agentic_automations = agentic_automations
 
+        self.retrieve = to_raw_response_wrapper(
+            agentic_automations.retrieve,
+        )
+        self.delete = to_raw_response_wrapper(
+            agentic_automations.delete,
+        )
         self.create_event = to_raw_response_wrapper(
             agentic_automations.create_event,
         )
@@ -671,6 +842,12 @@ class AsyncAgenticAutomationsResourceWithRawResponse:
     def __init__(self, agentic_automations: AsyncAgenticAutomationsResource) -> None:
         self._agentic_automations = agentic_automations
 
+        self.retrieve = async_to_raw_response_wrapper(
+            agentic_automations.retrieve,
+        )
+        self.delete = async_to_raw_response_wrapper(
+            agentic_automations.delete,
+        )
         self.create_event = async_to_raw_response_wrapper(
             agentic_automations.create_event,
         )
@@ -689,6 +866,12 @@ class AgenticAutomationsResourceWithStreamingResponse:
     def __init__(self, agentic_automations: AgenticAutomationsResource) -> None:
         self._agentic_automations = agentic_automations
 
+        self.retrieve = to_streamed_response_wrapper(
+            agentic_automations.retrieve,
+        )
+        self.delete = to_streamed_response_wrapper(
+            agentic_automations.delete,
+        )
         self.create_event = to_streamed_response_wrapper(
             agentic_automations.create_event,
         )
@@ -707,6 +890,12 @@ class AsyncAgenticAutomationsResourceWithStreamingResponse:
     def __init__(self, agentic_automations: AsyncAgenticAutomationsResource) -> None:
         self._agentic_automations = agentic_automations
 
+        self.retrieve = async_to_streamed_response_wrapper(
+            agentic_automations.retrieve,
+        )
+        self.delete = async_to_streamed_response_wrapper(
+            agentic_automations.delete,
+        )
         self.create_event = async_to_streamed_response_wrapper(
             agentic_automations.create_event,
         )

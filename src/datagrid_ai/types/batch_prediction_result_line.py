@@ -22,7 +22,10 @@ class BatchPredictionResultLine(BaseModel):
     error: Optional[ProblemDetails] = None
     """
     Problem details when `status` is `errored`, `canceled`, or `expired`; otherwise
-    `null`.
+    `null`. An item cancelled because the batch reached a credit cap or ran out of
+    credits has the stop's type (`daily_credit_cap_reached`,
+    `monthly_credit_cap_reached` or `credits_exhausted`); on a `completed` batch
+    this matches the batch `error`.
     """
 
     object: Literal["batch_prediction.result"]

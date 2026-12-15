@@ -250,11 +250,18 @@ Methods:
 Types:
 
 ```python
-from datagrid_ai.types import AgenticAutomation, AgenticAutomationRun, AppEventAgenticAutomation
+from datagrid_ai.types import (
+    AgenticAutomation,
+    AgenticAutomationRun,
+    AnyAgenticAutomation,
+    AppEventAgenticAutomation,
+)
 ```
 
 Methods:
 
+- <code title="get /agentic-automations/{id}">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">retrieve</a>(id) -> <a href="./src/datagrid_ai/types/any_agentic_automation.py">AnyAgenticAutomation</a></code>
+- <code title="delete /agentic-automations/{id}">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">delete</a>(id) -> None</code>
 - <code title="post /agentic-automations/event">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_event</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_event_params.py">params</a>) -> <a href="./src/datagrid_ai/types/app_event_agentic_automation.py">AppEventAgenticAutomation</a></code>
 - <code title="post /agentic-automations/scheduled">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_scheduled</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_scheduled_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation.py">AgenticAutomation</a></code>
 - <code title="get /agentic-automations/runs">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">list_runs</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_list_runs_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation_run.py">SyncCursorIDPage[AgenticAutomationRun]</a></code>
