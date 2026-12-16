@@ -266,6 +266,7 @@ Methods:
 - <code title="post /agentic-automations/scheduled">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">create_scheduled</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_create_scheduled_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation.py">AgenticAutomation</a></code>
 - <code title="get /agentic-automations/runs">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">list_runs</a>(\*\*<a href="src/datagrid_ai/types/agentic_automation_list_runs_params.py">params</a>) -> <a href="./src/datagrid_ai/types/agentic_automation_run.py">SyncCursorIDPage[AgenticAutomationRun]</a></code>
 - <code title="get /agentic-automations/runs/{id}">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">retrieve_run</a>(id) -> <a href="./src/datagrid_ai/types/agentic_automation_run.py">AgenticAutomationRun</a></code>
+- <code title="patch /agentic-automations/event/{id}">client.agentic_automations.<a href="./src/datagrid_ai/resources/agentic_automations.py">update_event</a>(id, \*\*<a href="src/datagrid_ai/types/agentic_automation_update_event_params.py">params</a>) -> <a href="./src/datagrid_ai/types/app_event_agentic_automation.py">AppEventAgenticAutomation</a></code>
 
 # Agents
 

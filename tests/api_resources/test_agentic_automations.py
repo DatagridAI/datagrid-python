@@ -281,6 +281,56 @@ class TestAgenticAutomations:
                 "",
             )
 
+    @parametrize
+    def test_method_update_event(self, client: Datagrid) -> None:
+        agentic_automation = client.agentic_automations.update_event(
+            id="id",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_method_update_event_with_all_params(self, client: Datagrid) -> None:
+        agentic_automation = client.agentic_automations.update_event(
+            id="id",
+            description="description",
+            enabled=True,
+            name="name",
+            run_conditions="run_conditions",
+            trigger_event="RFIs:create",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_raw_response_update_event(self, client: Datagrid) -> None:
+        response = client.agentic_automations.with_raw_response.update_event(
+            id="id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = response.parse()
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    def test_streaming_response_update_event(self, client: Datagrid) -> None:
+        with client.agentic_automations.with_streaming_response.update_event(
+            id="id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = response.parse()
+            assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_update_event(self, client: Datagrid) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.agentic_automations.with_raw_response.update_event(
+                id="",
+            )
+
 
 class TestAsyncAgenticAutomations:
     parametrize = pytest.mark.parametrize(
@@ -543,4 +593,54 @@ class TestAsyncAgenticAutomations:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.agentic_automations.with_raw_response.retrieve_run(
                 "",
+            )
+
+    @parametrize
+    async def test_method_update_event(self, async_client: AsyncDatagrid) -> None:
+        agentic_automation = await async_client.agentic_automations.update_event(
+            id="id",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_method_update_event_with_all_params(self, async_client: AsyncDatagrid) -> None:
+        agentic_automation = await async_client.agentic_automations.update_event(
+            id="id",
+            description="description",
+            enabled=True,
+            name="name",
+            run_conditions="run_conditions",
+            trigger_event="RFIs:create",
+        )
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_raw_response_update_event(self, async_client: AsyncDatagrid) -> None:
+        response = await async_client.agentic_automations.with_raw_response.update_event(
+            id="id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        agentic_automation = await response.parse()
+        assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_update_event(self, async_client: AsyncDatagrid) -> None:
+        async with async_client.agentic_automations.with_streaming_response.update_event(
+            id="id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            agentic_automation = await response.parse()
+            assert_matches_type(AppEventAgenticAutomation, agentic_automation, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_update_event(self, async_client: AsyncDatagrid) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.agentic_automations.with_raw_response.update_event(
+                id="",
             )

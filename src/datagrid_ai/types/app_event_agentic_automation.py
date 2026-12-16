@@ -1,5 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+import builtins
 from typing import Dict, Optional
 from datetime import datetime
 from typing_extensions import Literal
@@ -65,6 +66,9 @@ class AppEventAgenticAutomation(BaseModel):
     kind: Literal["app_event"]
     """What the automation is. `app_event` for an app-event automation."""
 
+    last_run_at: Optional[datetime] = None
+    """ISO 8601 timestamp of the latest run. Null until the automation has run."""
+
     last_updated_by_id: str
     """The user who last updated the automation."""
 
@@ -79,6 +83,9 @@ class AppEventAgenticAutomation(BaseModel):
 
     output_channel_type: Optional[str] = None
     """Additional delivery transport, when one is stored."""
+
+    scheduled: Optional[builtins.object] = None
+    """Scheduled fields. Always null for an app-event automation."""
 
     updated_at: datetime
     """ISO 8601 timestamp of the last modification."""
