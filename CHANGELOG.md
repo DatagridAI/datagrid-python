@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.18.0](https://github.com/DatagridAI/datagrid-python/compare/v0.17.0...v0.18.0) (2026-12-16)
+
+
+### Features
+
+* **api:** api update ([76cd902](https://github.com/DatagridAI/datagrid-python/commit/76cd9024326c24acbfe918fcf96a75362647e7df))
+* **api:** api update ([6f65974](https://github.com/DatagridAI/datagrid-python/commit/6f6597465aa7dda46dd0fc635d6d7e30f150e127))
+* **api:** api update ([0799e0a](https://github.com/DatagridAI/datagrid-python/commit/0799e0ad5155df3bcb478c65f304dea80062d87a))
+* **api:** api update ([07df1e4](https://github.com/DatagridAI/datagrid-python/commit/07df1e4317f8fbf7d2afbb95a24007aac1cd71c8))
+* **api:** api update ([1b7adde](https://github.com/DatagridAI/datagrid-python/commit/1b7adde8e3ba57a4d4b4120424db476aa158ed2d))
+* **api:** api update ([240cbea](https://github.com/DatagridAI/datagrid-python/commit/240cbea6e2fe25c4402ecd48bb652c7846cb9383))
+* **api:** api update ([726c7cf](https://github.com/DatagridAI/datagrid-python/commit/726c7cf566ba41a3febc7bd502c0e7f79f2f3d1f))
+* **api:** api update ([8c99fb3](https://github.com/DatagridAI/datagrid-python/commit/8c99fb32df18b0bdcee5befeabc4a41a931affaf))
+* **api:** api update ([f3a5966](https://github.com/DatagridAI/datagrid-python/commit/f3a5966dffe16754536689ed177eef2caaa8ce3e))
+* **api:** api update ([9d45747](https://github.com/DatagridAI/datagrid-python/commit/9d45747825a9697d3808d663ef5a8e55ad545516))
+* **api:** api update ([ec2eea3](https://github.com/DatagridAI/datagrid-python/commit/ec2eea344da2420cb3d7316b50e4ca746814a2eb))
+* **api:** api update ([322dd37](https://github.com/DatagridAI/datagrid-python/commit/322dd37c716b36540fbb95282372bdc569609f65))
+* **api:** api update ([c9c22ea](https://github.com/DatagridAI/datagrid-python/commit/c9c22ea10df51eeaec187f35a08ae4db58f18558))
+* **api:** api update ([0788fc3](https://github.com/DatagridAI/datagrid-python/commit/0788fc3b0c7beafa9c3ef7b65888d4c70258eba8))
+
 ## [0.17.0](https://github.com/DatagridAI/datagrid-python/compare/v0.16.0...v0.17.0) (2026-11-05)
 
 
