@@ -41,6 +41,8 @@ class TestAgents:
             custom_prompt="custom_prompt",
             description="description",
             disabled_tools=["string"],
+            effort="Low",
+            instructions="instructions",
             knowledge_ids=["string"],
             llm_model="gemini-2.0-flash",
             mcp_servers=[
@@ -136,7 +138,9 @@ class TestAgents:
             custom_prompt="custom_prompt",
             description="description",
             disabled_tools=["string"],
+            effort="Low",
             emoji="emoji",
+            instructions="instructions",
             knowledge_ids=["string"],
             llm_model="gemini-2.0-flash",
             mcp_servers=[
@@ -343,6 +347,8 @@ class TestAsyncAgents:
             custom_prompt="custom_prompt",
             description="description",
             disabled_tools=["string"],
+            effort="Low",
+            instructions="instructions",
             knowledge_ids=["string"],
             llm_model="gemini-2.0-flash",
             mcp_servers=[
@@ -438,7 +444,9 @@ class TestAsyncAgents:
             custom_prompt="custom_prompt",
             description="description",
             disabled_tools=["string"],
+            effort="Low",
             emoji="emoji",
+            instructions="instructions",
             knowledge_ids=["string"],
             llm_model="gemini-2.0-flash",
             mcp_servers=[

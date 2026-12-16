@@ -61,6 +61,7 @@ class VoiceResource(SyncAPIResource):
         *,
         agent_id: Optional[str] | Omit = omit,
         allow_delegation: Optional[bool] | Omit = omit,
+        audio_transport: Optional[Literal["binary"]] | Omit = omit,
         config: Optional[voice_start_session_params.Config] | Omit = omit,
         conversation_id: Optional[str] | Omit = omit,
         discard_if_empty: Optional[bool] | Omit = omit,
@@ -119,6 +120,11 @@ class VoiceResource(SyncAPIResource):
 
           allow_delegation: Orchestrator sessions only: set false to disable specialist delegation tools for
               the session. Ignored for direct-agent sessions.
+
+          audio_transport: Set to `binary` to exchange audio as raw PCM binary WebSocket frames instead of
+              base64 inside JSON `audio` messages. Binary audio is in use only when `started`
+              carries `audio_transport: binary`; do not send binary frames before then.
+              Omitted or unrecognized values keep JSON audio.
 
           config: Override the agent config for this voice session. Only prompt overrides are
               supported — voice sessions always use Gemini Live, so LLM model, agent model,
@@ -178,6 +184,7 @@ class VoiceResource(SyncAPIResource):
                 {
                     "agent_id": agent_id,
                     "allow_delegation": allow_delegation,
+                    "audio_transport": audio_transport,
                     "config": config,
                     "conversation_id": conversation_id,
                     "discard_if_empty": discard_if_empty,
@@ -230,6 +237,7 @@ class AsyncVoiceResource(AsyncAPIResource):
         *,
         agent_id: Optional[str] | Omit = omit,
         allow_delegation: Optional[bool] | Omit = omit,
+        audio_transport: Optional[Literal["binary"]] | Omit = omit,
         config: Optional[voice_start_session_params.Config] | Omit = omit,
         conversation_id: Optional[str] | Omit = omit,
         discard_if_empty: Optional[bool] | Omit = omit,
@@ -289,6 +297,11 @@ class AsyncVoiceResource(AsyncAPIResource):
           allow_delegation: Orchestrator sessions only: set false to disable specialist delegation tools for
               the session. Ignored for direct-agent sessions.
 
+          audio_transport: Set to `binary` to exchange audio as raw PCM binary WebSocket frames instead of
+              base64 inside JSON `audio` messages. Binary audio is in use only when `started`
+              carries `audio_transport: binary`; do not send binary frames before then.
+              Omitted or unrecognized values keep JSON audio.
+
           config: Override the agent config for this voice session. Only prompt overrides are
               supported — voice sessions always use Gemini Live, so LLM model, agent model,
               planning prompt, and tool settings are not applicable. Prompt overrides fully
@@ -347,6 +360,7 @@ class AsyncVoiceResource(AsyncAPIResource):
                 {
                     "agent_id": agent_id,
                     "allow_delegation": allow_delegation,
+                    "audio_transport": audio_transport,
                     "config": config,
                     "conversation_id": conversation_id,
                     "discard_if_empty": discard_if_empty,

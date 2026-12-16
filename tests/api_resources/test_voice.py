@@ -27,6 +27,7 @@ class TestVoice:
         voice = client.voice.start_session(
             agent_id="agent_id",
             allow_delegation=True,
+            audio_transport="binary",
             config={
                 "custom_prompt": "custom_prompt",
                 "system_prompt": "system_prompt",
@@ -98,6 +99,7 @@ class TestAsyncVoice:
         voice = await async_client.voice.start_session(
             agent_id="agent_id",
             allow_delegation=True,
+            audio_transport="binary",
             config={
                 "custom_prompt": "custom_prompt",
                 "system_prompt": "system_prompt",
