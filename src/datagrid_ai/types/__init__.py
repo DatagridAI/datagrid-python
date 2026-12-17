@@ -131,6 +131,9 @@ from .webhook_list_active_for_event_params import WebhookListActiveForEventParam
 from .agentic_automation_create_event_params import (
     AgenticAutomationCreateEventParams as AgenticAutomationCreateEventParams,
 )
+from .agentic_automation_update_event_params import (
+    AgenticAutomationUpdateEventParams as AgenticAutomationUpdateEventParams,
+)
 from .webhook_list_active_for_event_response import (
     WebhookListActiveForEventResponse as WebhookListActiveForEventResponse,
 )

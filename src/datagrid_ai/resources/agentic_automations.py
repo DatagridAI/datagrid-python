@@ -10,6 +10,7 @@ import httpx
 from ..types import (
     agentic_automation_list_runs_params,
     agentic_automation_create_event_params,
+    agentic_automation_update_event_params,
     agentic_automation_create_scheduled_params,
 )
 from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
@@ -66,9 +67,10 @@ class AgenticAutomationsResource(SyncAPIResource):
         """Get one agentic automation by its ID.
 
         The response has the same shape that
-        creating the automation returns, with its current values: a scheduled automation
-        has `kind` set to `scheduled` and `last_run_at` set to its latest run (null
-        until it has run), and an app-event automation has `kind` set to `app_event`.
+        creating the automation returns, with its current values: `last_run_at` is the
+        automation's latest run (null until it has run). A scheduled automation has
+        `kind` set to `scheduled` and `app_event` set to null; an app-event automation
+        has `kind` set to `app_event` and `scheduled` set to null.
 
         Args:
           extra_headers: Send extra headers
@@ -422,6 +424,72 @@ class AgenticAutomationsResource(SyncAPIResource):
             cast_to=AgenticAutomationRun,
         )
 
+    def update_event(
+        self,
+        id: str,
+        *,
+        description: Optional[str] | Omit = omit,
+        enabled: bool | Omit = omit,
+        name: str | Omit = omit,
+        run_conditions: Optional[str] | Omit = omit,
+        trigger_event: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AppEventAgenticAutomation:
+        """Update an app-event automation's metadata.
+
+        Only the fields you send change. Send
+        `null` for `description` or `run_conditions` to clear it. `name` cannot be
+        cleared. The app cannot change: `application_id` is not accepted, so create a
+        new automation to use another app. Changes that would register or remove the app
+        webhook (`enabled` changing, or `trigger_event` changing on an enabled
+        automation or one that still has a webhook subscription) are not supported yet
+        and return 422. The caller needs the manage automations permission.
+
+        Args:
+          description: Free-text description. Send `null` to clear it.
+
+          enabled: Whether the automation is active. Changing it is not supported yet and returns
+              422; send the current value or leave it out.
+
+          name: Human-readable name for the automation. Cannot be cleared.
+
+          run_conditions: Free-text conditions an event must meet. Send `null` to clear it.
+
+          trigger_event: The event to run on, in the form `resource:event`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._patch(
+            path_template("/agentic-automations/event/{id}", id=id),
+            body=maybe_transform(
+                {
+                    "description": description,
+                    "enabled": enabled,
+                    "name": name,
+                    "run_conditions": run_conditions,
+                    "trigger_event": trigger_event,
+                },
+                agentic_automation_update_event_params.AgenticAutomationUpdateEventParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AppEventAgenticAutomation,
+        )
+
 
 class AsyncAgenticAutomationsResource(AsyncAPIResource):
     @cached_property
@@ -457,9 +525,10 @@ class AsyncAgenticAutomationsResource(AsyncAPIResource):
         """Get one agentic automation by its ID.
 
         The response has the same shape that
-        creating the automation returns, with its current values: a scheduled automation
-        has `kind` set to `scheduled` and `last_run_at` set to its latest run (null
-        until it has run), and an app-event automation has `kind` set to `app_event`.
+        creating the automation returns, with its current values: `last_run_at` is the
+        automation's latest run (null until it has run). A scheduled automation has
+        `kind` set to `scheduled` and `app_event` set to null; an app-event automation
+        has `kind` set to `app_event` and `scheduled` set to null.
 
         Args:
           extra_headers: Send extra headers
@@ -813,6 +882,72 @@ class AsyncAgenticAutomationsResource(AsyncAPIResource):
             cast_to=AgenticAutomationRun,
         )
 
+    async def update_event(
+        self,
+        id: str,
+        *,
+        description: Optional[str] | Omit = omit,
+        enabled: bool | Omit = omit,
+        name: str | Omit = omit,
+        run_conditions: Optional[str] | Omit = omit,
+        trigger_event: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AppEventAgenticAutomation:
+        """Update an app-event automation's metadata.
+
+        Only the fields you send change. Send
+        `null` for `description` or `run_conditions` to clear it. `name` cannot be
+        cleared. The app cannot change: `application_id` is not accepted, so create a
+        new automation to use another app. Changes that would register or remove the app
+        webhook (`enabled` changing, or `trigger_event` changing on an enabled
+        automation or one that still has a webhook subscription) are not supported yet
+        and return 422. The caller needs the manage automations permission.
+
+        Args:
+          description: Free-text description. Send `null` to clear it.
+
+          enabled: Whether the automation is active. Changing it is not supported yet and returns
+              422; send the current value or leave it out.
+
+          name: Human-readable name for the automation. Cannot be cleared.
+
+          run_conditions: Free-text conditions an event must meet. Send `null` to clear it.
+
+          trigger_event: The event to run on, in the form `resource:event`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._patch(
+            path_template("/agentic-automations/event/{id}", id=id),
+            body=await async_maybe_transform(
+                {
+                    "description": description,
+                    "enabled": enabled,
+                    "name": name,
+                    "run_conditions": run_conditions,
+                    "trigger_event": trigger_event,
+                },
+                agentic_automation_update_event_params.AgenticAutomationUpdateEventParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AppEventAgenticAutomation,
+        )
+
 
 class AgenticAutomationsResourceWithRawResponse:
     def __init__(self, agentic_automations: AgenticAutomationsResource) -> None:
@@ -835,6 +970,9 @@ class AgenticAutomationsResourceWithRawResponse:
         )
         self.retrieve_run = to_raw_response_wrapper(
             agentic_automations.retrieve_run,
+        )
+        self.update_event = to_raw_response_wrapper(
+            agentic_automations.update_event,
         )
 
 
@@ -860,6 +998,9 @@ class AsyncAgenticAutomationsResourceWithRawResponse:
         self.retrieve_run = async_to_raw_response_wrapper(
             agentic_automations.retrieve_run,
         )
+        self.update_event = async_to_raw_response_wrapper(
+            agentic_automations.update_event,
+        )
 
 
 class AgenticAutomationsResourceWithStreamingResponse:
@@ -884,6 +1025,9 @@ class AgenticAutomationsResourceWithStreamingResponse:
         self.retrieve_run = to_streamed_response_wrapper(
             agentic_automations.retrieve_run,
         )
+        self.update_event = to_streamed_response_wrapper(
+            agentic_automations.update_event,
+        )
 
 
 class AsyncAgenticAutomationsResourceWithStreamingResponse:
@@ -907,4 +1051,7 @@ class AsyncAgenticAutomationsResourceWithStreamingResponse:
         )
         self.retrieve_run = async_to_streamed_response_wrapper(
             agentic_automations.retrieve_run,
+        )
+        self.update_event = async_to_streamed_response_wrapper(
+            agentic_automations.update_event,
         )

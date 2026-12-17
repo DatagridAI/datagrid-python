@@ -9,12 +9,26 @@ from .conversations.message import Message
 
 __all__ = [
     "ConverseResponse",
+    "ConverseResponseCheckpoint",
     "ConverseResponseDelegation",
     "ConverseResponseReasoning",
     "ConverseResponseSkill",
     "ConverseResponseToolCall",
     "ConverseResponseToolError",
 ]
+
+
+class ConverseResponseCheckpoint(BaseModel):
+    """Summary of a checkpoint opened or updated on this turn."""
+
+    checkpoint_id: str
+    """Identifier of the checkpoint to load from the checkpoints REST API."""
+
+    title: str
+    """Human-readable title for the checkpoint."""
+
+    ui: str
+    """Registered checkpoint UI identifier."""
 
 
 class ConverseResponseDelegation(BaseModel):
@@ -178,6 +192,13 @@ class ConverseResponse(Message):
     light_agent, Ask = llm_router). Auto mode currently runs and reports as Execute
     (full_agent). A turn that runs on the orchestrator agent always runs and reports
     as full_agent, whatever `chat_mode` was requested.
+    """
+
+    checkpoints: Optional[List[ConverseResponseCheckpoint]] = None
+    """
+    Checkpoints opened or updated during this turn on a checkpoint-enabled
+    conversation (created with `enable_checkpoints: true` on a JWT-authenticated API
+    turn). Null when no checkpoints were emitted.
     """
 
     delegations: Optional[List[ConverseResponseDelegation]] = None

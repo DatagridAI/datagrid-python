@@ -97,6 +97,16 @@ class ClientConverseParams(TypedDict, total=False):
     this'. The content is automatically summarized and made available to the agent.
     """
 
+    enable_checkpoints: Optional[bool]
+    """
+    Conversation-scoped opt-in for Magpie 3.0 interactive checkpoints
+    (`open_checkpoint` / `update_checkpoint`) on JWT-authenticated API turns,
+    emitting `checkpoint` SSE events (and `checkpoints` in non-streaming responses).
+    Persisted when the conversation is created and inherited on follow-up turns;
+    rejected with 400 for API-key callers, non-API channels (such as mobile
+    streaming or MCP turns), or if changed on an existing conversation.
+    """
+
     generate_citations: Optional[bool]
     """Determines whether the response should include citations.
 
