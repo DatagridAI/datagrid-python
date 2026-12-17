@@ -55,6 +55,7 @@ class ConverseResource(SyncAPIResource):
         config: Optional[converse_converse_params.Config] | Omit = omit,
         conversation_id: Optional[str] | Omit = omit,
         current_view_content: Optional[str] | Omit = omit,
+        enable_checkpoints: Optional[bool] | Omit = omit,
         generate_citations: Optional[bool] | Omit = omit,
         generate_title: Optional[bool] | Omit = omit,
         include_steps: Optional[bool] | Omit = omit,
@@ -126,6 +127,13 @@ class ConverseResource(SyncAPIResource):
               (e.g., a web page, document, or dashboard rendered as markdown). The agent uses
               this context to resolve ambiguous queries like 'what is this about?' or 'review
               this'. The content is automatically summarized and made available to the agent.
+
+          enable_checkpoints: Conversation-scoped opt-in for Magpie 3.0 interactive checkpoints
+              (`open_checkpoint` / `update_checkpoint`) on JWT-authenticated API turns,
+              emitting `checkpoint` SSE events (and `checkpoints` in non-streaming responses).
+              Persisted when the conversation is created and inherited on follow-up turns;
+              rejected with 400 for API-key callers, non-API channels (such as mobile
+              streaming or MCP turns), or if changed on an existing conversation.
 
           generate_citations: Determines whether the response should include citations. When enabled, the
               agent will generate citations for factual statements.
@@ -200,6 +208,7 @@ class ConverseResource(SyncAPIResource):
                     "config": config,
                     "conversation_id": conversation_id,
                     "current_view_content": current_view_content,
+                    "enable_checkpoints": enable_checkpoints,
                     "generate_citations": generate_citations,
                     "generate_title": generate_title,
                     "include_steps": include_steps,
@@ -251,6 +260,7 @@ class AsyncConverseResource(AsyncAPIResource):
         config: Optional[converse_converse_params.Config] | Omit = omit,
         conversation_id: Optional[str] | Omit = omit,
         current_view_content: Optional[str] | Omit = omit,
+        enable_checkpoints: Optional[bool] | Omit = omit,
         generate_citations: Optional[bool] | Omit = omit,
         generate_title: Optional[bool] | Omit = omit,
         include_steps: Optional[bool] | Omit = omit,
@@ -322,6 +332,13 @@ class AsyncConverseResource(AsyncAPIResource):
               (e.g., a web page, document, or dashboard rendered as markdown). The agent uses
               this context to resolve ambiguous queries like 'what is this about?' or 'review
               this'. The content is automatically summarized and made available to the agent.
+
+          enable_checkpoints: Conversation-scoped opt-in for Magpie 3.0 interactive checkpoints
+              (`open_checkpoint` / `update_checkpoint`) on JWT-authenticated API turns,
+              emitting `checkpoint` SSE events (and `checkpoints` in non-streaming responses).
+              Persisted when the conversation is created and inherited on follow-up turns;
+              rejected with 400 for API-key callers, non-API channels (such as mobile
+              streaming or MCP turns), or if changed on an existing conversation.
 
           generate_citations: Determines whether the response should include citations. When enabled, the
               agent will generate citations for factual statements.
@@ -396,6 +413,7 @@ class AsyncConverseResource(AsyncAPIResource):
                     "config": config,
                     "conversation_id": conversation_id,
                     "current_view_content": current_view_content,
+                    "enable_checkpoints": enable_checkpoints,
                     "generate_citations": generate_citations,
                     "generate_title": generate_title,
                     "include_steps": include_steps,
